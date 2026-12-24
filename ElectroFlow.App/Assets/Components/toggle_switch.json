@@ -1,0 +1,17 @@
+{
+  "typeId": "toggle_switch",
+  "displayName": "Toggle Switch",
+  "category": "Inputs",
+  "designatorPrefix": "SW",
+  "width": 80,
+  "height": 60,
+  "originX": 40,
+  "originY": 30,
+  "pins": [
+    { "name": "1", "label": "1", "localX": 0, "localY": 30, "kind": "passive" },
+    { "name": "2", "label": "2", "localX": 80, "localY": 30, "kind": "passive" }
+  ],
+  "defaultProperties": {
+    "isClosed": "true"
+  }
+}

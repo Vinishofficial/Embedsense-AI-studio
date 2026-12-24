@@ -1,0 +1,18 @@
+{
+  "typeId": "npn_2n2222",
+  "displayName": "NPN Transistor (2N2222)",
+  "category": "Passives",
+  "designatorPrefix": "Q",
+  "width": 80,
+  "height": 80,
+  "originX": 40,
+  "originY": 40,
+  "pins": [
+    { "name": "C", "label": "C", "localX": 40, "localY": 0, "kind": "passive" },
+    { "name": "B", "label": "B", "localX": 0, "localY": 40, "kind": "passive" },
+    { "name": "E", "label": "E", "localX": 40, "localY": 80, "kind": "passive" }
+  ],
+  "defaultProperties": {
+    "beta": "200"
+  }
+}

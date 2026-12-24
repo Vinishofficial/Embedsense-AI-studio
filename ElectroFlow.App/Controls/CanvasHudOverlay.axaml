@@ -1,0 +1,196 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ElectroFlow.App.ViewModels"
+             x:Class="ElectroFlow.App.Controls.CanvasHudOverlay"
+             x:DataType="vm:MainWindowViewModel"
+             Background="{x:Null}">
+
+  <Grid Margin="14" RowDefinitions="Auto,*,Auto">
+    <!-- ==================== TOP ROW: FAULT BANNER / CONTEXT BAR / VIEW PILL ==================== -->
+    <Grid Grid.Row="0" RowDefinitions="Auto,Auto,Auto">
+      <!-- Top-Left: Subtle Simulation Fault Banner (Icon + Text + Color) -->
+      <Border Grid.Row="1" Margin="0,6,0,0"
+              Classes="HudPill"
+              IsVisible="{Binding HasSimFault}"
+              HorizontalAlignment="Left"
+              VerticalAlignment="Top"
+              Padding="10,6"
+              BorderBrush="{StaticResource StatusFaultBrush}"
+              MaxWidth="380">
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Path Data="{StaticResource IconWarning}" Width="14" Height="14" Stretch="Uniform"
+                Stroke="{StaticResource StatusFaultBrush}" StrokeThickness="1.7" StrokeLineCap="Round"/>
+          <TextBlock Text="{Binding FaultBannerText}"
+                     FontSize="11"
+                     FontWeight="SemiBold"
+                     Foreground="{StaticResource StatusFaultBrush}"
+                     TextWrapping="Wrap"
+                     MaxWidth="240"
+                     VerticalAlignment="Center"/>
+          <Button Classes="DangerBtn" Command="{Binding ResetSimulationCommand}" Content="Reset" Padding="7,3" FontSize="10.5"/>
+        </StackPanel>
+      </Border>
+
+      <!-- Top-Center: Contextual Floating Component Action Bar -->
+      <Border Grid.Row="2" Margin="0,6,0,0"
+              Classes="HudPill"
+              IsVisible="{Binding HasSelection}"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Top"
+              Padding="9,5">
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+          <Border Background="{StaticResource SurfaceRecessedBrush}"
+                  BorderBrush="{StaticResource BorderSubtleBrush}"
+                  BorderThickness="1"
+                  CornerRadius="5"
+                  Padding="6,2">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <TextBlock Text="{Binding SelectedDesignator}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}"/>
+              <TextBlock Text="·" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{Binding SelectedTypeName}" FontSize="11" Foreground="{StaticResource TextPrimaryBrush}" MaxWidth="140" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+          </Border>
+
+          <Button Classes="HudBtn" Command="{Binding RotateSelectedCommand}" ToolTip.Tip="Rotate 90° (R)" Padding="7,4">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <Path Data="{StaticResource IconRotate}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="Rotate" FontSize="11"/>
+            </StackPanel>
+          </Button>
+
+          <Button Classes="HudBtn" Command="{Binding InspectSelected3DCommand}" ToolTip.Tip="Inspect 3D hardware package" Padding="7,4">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <Path Data="{StaticResource IconCube}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="3D" FontSize="11"/>
+            </StackPanel>
+          </Button>
+
+          <Button Classes="AiQuickBtn" Command="{Binding AskAiAboutSelectedCommand}" ToolTip.Tip="Ask EmbedSense AI about this component" Padding="8,4">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <Path Data="{StaticResource IconAiSparkle}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource AccentCyanBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="Ask AI" FontSize="11"/>
+            </StackPanel>
+          </Button>
+
+          <Button Classes="DangerBtn" Command="{Binding DeleteSelectedCommand}" ToolTip.Tip="Delete selected component (Del)" Padding="6,4">
+            <Path Data="{StaticResource IconDelete}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource StatusFaultBrush}" StrokeThickness="1.5"/>
+          </Button>
+        </StackPanel>
+      </Border>
+
+      <!-- Top-Right: Compact View & Grid Pill -->
+      <Border Grid.Row="0"
+              Classes="HudPill"
+              HorizontalAlignment="Right"
+              VerticalAlignment="Top"
+              Padding="7,4">
+        <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+          <Button Classes="HudBtn" Command="{Binding ZoomOutCommand}" Padding="6,3" ToolTip.Tip="Zoom Out">
+            <Path Data="{StaticResource IconZoomOut}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.5"/>
+          </Button>
+          <TextBlock Text="{Binding ZoomPercentText}"
+                     FontFamily="{StaticResource TelemetryMonoFont}"
+                     FontSize="11"
+                     Foreground="{StaticResource TextPrimaryBrush}"
+                     Width="40"
+                     TextAlignment="Center"
+                     VerticalAlignment="Center"/>
+          <Button Classes="HudBtn" Command="{Binding ZoomInCommand}" Padding="6,3" ToolTip.Tip="Zoom In">
+            <Path Data="{StaticResource IconZoomIn}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.5"/>
+          </Button>
+          <Button Classes="HudBtn" Command="{Binding ZoomToFitCommand}" Padding="7,3" ToolTip.Tip="Zoom to Fit">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <Path Data="{StaticResource IconZoomFit}" Width="11" Height="11" Stretch="Uniform" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="Fit" FontSize="10.5"/>
+            </StackPanel>
+          </Button>
+          <Border Width="1" Height="16" Background="{StaticResource BorderSubtleBrush}" Margin="2,0"/>
+          <ToggleButton Classes="ToolToggle" IsChecked="{Binding SnapToGrid}" Padding="6,3" FontSize="10.5" ToolTip.Tip="Toggle 10px Grid Snap">
+            <TextBlock Text="Snap"/>
+          </ToggleButton>
+          <Button Classes="HudBtn" Command="{Binding InspectSelected3DCommand}" Padding="6,3" ToolTip.Tip="Open 3D Hardware Inspector">
+            <Path Data="{StaticResource IconCube}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.5"/>
+          </Button>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- ==================== BOTTOM-CENTER: FLOATING SIMULATION TRANSPORT DOCK ==================== -->
+    <Viewbox Grid.Row="2" StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+    <Border
+            Classes="HudPill"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Padding="10,6">
+      <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+        <!-- Live Telemetry Status Beacon -->
+        <Border Background="{StaticResource SurfaceRecessedBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="7,4">
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Ellipse Width="8" Height="8" Fill="{Binding SimBeaconBrush}"/>
+            <TextBlock Text="{Binding SimStateLabel}"
+                       FontSize="10"
+                       FontWeight="Bold"
+                       LetterSpacing="0.8"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       VerticalAlignment="Center"/>
+          </StackPanel>
+        </Border>
+
+        <!-- Primary Run / Pause CTA -->
+        <Button Classes="AccentBtn" Command="{Binding PlayPauseCommand}" Padding="11,5" ToolTip.Tip="Run or Pause SPICE + Virtual ATmega328P simulation">
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Path Data="{StaticResource IconPlay}" Width="11" Height="11" Stretch="Uniform" Fill="#FFFFFF" IsVisible="{Binding !IsSimRunning}"/>
+            <Path Data="{StaticResource IconPause}" Width="11" Height="11" Stretch="Uniform" Fill="#FFFFFF" IsVisible="{Binding IsSimRunning}"/>
+            <TextBlock Text="{Binding PlayPauseText}" FontSize="11.5" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+
+        <Button Classes="HudBtn" Command="{Binding StepSimulationCommand}" Padding="8,5" ToolTip.Tip="Step single 100 µs co-simulation slice">
+          <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+            <Path Data="{StaticResource IconStep}" Width="11" Height="11" Stretch="Uniform" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.5"/>
+            <TextBlock Text="Step" FontSize="11.5"/>
+          </StackPanel>
+        </Button>
+
+        <Button Classes="HudBtn" Command="{Binding ResetSimulationCommand}" Padding="8,5" ToolTip.Tip="Reset time &amp; restore burned LEDs">
+          <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+            <Path Data="{StaticResource IconReset}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.5"/>
+            <TextBlock Text="Reset" FontSize="11.5"/>
+          </StackPanel>
+        </Button>
+
+        <Border Width="1" Height="18" Background="{StaticResource BorderSubtleBrush}"/>
+
+        <Button Classes="HudBtn" Command="{Binding CycleSimulationSpeedCommand}" Padding="7,4" ToolTip.Tip="Click to cycle simulation speed multiplier">
+          <TextBlock Text="{Binding SimulationSpeed, StringFormat='{}{0:0.##}x'}"
+                     FontFamily="{StaticResource TelemetryMonoFont}"
+                     FontSize="11"
+                     Foreground="{StaticResource AccentCyanSoftBrush}"
+                     MinWidth="32"
+                     TextAlignment="Center"/>
+        </Button>
+
+        <!-- Tabular Monospace Simulation Clock -->
+        <Border Background="{StaticResource SurfaceRecessedBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="8,4">
+          <TextBlock Text="{Binding SimTimeText}"
+                     FontFamily="{StaticResource TelemetryMonoFont}"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{StaticResource StatusNominalBrush}"
+                     MinWidth="66"
+                     TextAlignment="Right"
+                     VerticalAlignment="Center"/>
+        </Border>
+      </StackPanel>
+    </Border>
+    </Viewbox>
+  </Grid>
+</UserControl>

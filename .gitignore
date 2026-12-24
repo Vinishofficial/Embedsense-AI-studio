@@ -1,0 +1,27 @@
+# ElectroFlow Build Artifacts & IDE Files
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.pdb
+x64/
+Debug/
+Release/
+.nuget/
+TestResults/
+*.log
+
+# Local workspace, generated output and private project documents
+/.vscode/
+/build/
+/dist/
+*.obj
+/EmbedSense-*.docx
+/EmbedSense-*.pdf
+/STATE.md
+/BUG_AUDIT.md
+.env
+.env.*
+*.pfx
+*.pem

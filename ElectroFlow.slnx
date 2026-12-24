@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ElectroFlow.Core\ElectroFlow.Core.csproj" />
+  <Project Path="ElectroFlow.SimEngine\ElectroFlow.SimEngine.csproj" />
+  <Project Path="ElectroFlow.NativeBridge\ElectroFlow.NativeBridge.csproj" />
+  <Project Path="ElectroFlow.App\ElectroFlow.App.csproj" />
+  <Project Path="ElectroFlow.Tests\ElectroFlow.Tests.csproj" />
+</Solution>

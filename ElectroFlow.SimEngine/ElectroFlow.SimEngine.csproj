@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NativeBridgeOutputDir>$(MSBuildProjectDirectory)\..\ElectroFlow.NativeBridge\bin\$(Configuration)\x64</NativeBridgeOutputDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ElectroFlow.Core\ElectroFlow.Core.csproj" />
+    <ProjectReference Include="..\ElectroFlow.NativeBridge\ElectroFlow.NativeBridge.csproj"
+                      ReferenceOutputAssembly="false"
+                      SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SpiceSharp" Version="3.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(NativeBridgeOutputDir)\ElectroFlow.NativeBridge.dll"
+          CopyToOutputDirectory="PreserveNewest"
+          Link="ElectroFlow.NativeBridge.dll"
+          Condition="Exists('$(NativeBridgeOutputDir)\ElectroFlow.NativeBridge.dll')" />
+  </ItemGroup>
+
+  <Target Name="IncludeNativeBridgeAfterBuild" AfterTargets="Build">
+    <Copy SourceFiles="$(NativeBridgeOutputDir)\ElectroFlow.NativeBridge.dll"
+          DestinationFolder="$(OutDir)"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(NativeBridgeOutputDir)\ElectroFlow.NativeBridge.dll')" />
+  </Target>
+</Project>

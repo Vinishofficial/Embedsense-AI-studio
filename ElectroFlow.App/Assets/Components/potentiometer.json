@@ -1,0 +1,19 @@
+{
+  "typeId": "potentiometer",
+  "displayName": "Rotary Potentiometer",
+  "category": "Inputs",
+  "designatorPrefix": "RV",
+  "width": 100,
+  "height": 80,
+  "originX": 50,
+  "originY": 40,
+  "pins": [
+    { "name": "1", "label": "1", "localX": 0, "localY": 40, "kind": "passive" },
+    { "name": "3", "label": "3", "localX": 100, "localY": 40, "kind": "passive" },
+    { "name": "2", "label": "W", "localX": 50, "localY": 80, "kind": "passive" }
+  ],
+  "defaultProperties": {
+    "resistanceOhms": "1000",
+    "potPosition": "0.5"
+  }
+}

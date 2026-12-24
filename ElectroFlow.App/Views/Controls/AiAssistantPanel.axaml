@@ -1,0 +1,477 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ElectroFlow.App.ViewModels"
+             x:Class="ElectroFlow.App.Views.Controls.AiAssistantPanel"
+             x:DataType="vm:AiAssistantViewModel"
+             Background="{StaticResource SurfacePrimaryBrush}">
+
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <!-- ==================== 1. EMBEDSENSE AI COPILOT HEADER ==================== -->
+    <Border Grid.Row="0" Background="{StaticResource SurfaceElevatedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1">
+      <StackPanel>
+        <!-- Signature EmbedSense AI Top Gradient Hairline -->
+        <Border Height="2" Background="{StaticResource AccentAiGradient}"/>
+
+        <StackPanel Margin="10,8,10,9" Spacing="8">
+          <!-- Title & Header Controls -->
+          <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="4">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+              <Border Background="{StaticResource AccentAiSubtleFillBrush}"
+                      BorderBrush="{StaticResource AccentAiGradient}"
+                      BorderThickness="1"
+                      CornerRadius="6"
+                      Width="24" Height="24">
+                <Path Data="{StaticResource IconAiSparkle}"
+                      Width="13" Height="13" Stretch="Uniform"
+                      Stroke="{StaticResource AccentCyanBrush}" StrokeThickness="1.5"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <StackPanel Spacing="0" VerticalAlignment="Center">
+                <TextBlock Text="EmbedSense AI Copilot" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                <TextBlock Text="Hardware-Aware Co-Design Agent" FontSize="9.8" Foreground="{StaticResource TextMutedBrush}"/>
+              </StackPanel>
+            </StackPanel>
+
+            <ToggleButton Grid.Column="1" Classes="ToolToggle" IsChecked="{Binding IsDocsOpen}" Padding="7,4" FontSize="10.5" ToolTip.Tip="Import &amp; query technical PDFs and datasheets">
+              <TextBlock Text="Docs"/>
+            </ToggleButton>
+            <ToggleButton Grid.Column="2" Classes="ToolToggle" IsChecked="{Binding IsSettingsOpen}" Padding="7,4" FontSize="10.5" ToolTip.Tip="Provider, DPAPI key, limits &amp; context sharing">
+              <TextBlock Text="Keys"/>
+            </ToggleButton>
+            <Button Grid.Column="3" Classes="ToolbarBtn" Command="{Binding NewConversationCommand}" Padding="7,4" FontSize="10.5" ToolTip.Tip="Start a fresh Copilot session">
+              <TextBlock Text="New"/>
+            </Button>
+          </Grid>
+
+          <!-- Provider Telemetry Strip + Segmented Pill Operating Mode -->
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+            <Border Grid.Column="0"
+                    Background="{StaticResource SurfaceRecessedBrush}"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="7,4"
+                    VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <Ellipse Width="7" Height="7" Fill="{Binding ConnectionBadgeBrush}"/>
+                <TextBlock Text="{Binding SelectedProvider}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                <TextBlock Text="·" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}"/>
+                <TextBlock Text="{Binding ModelName}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10.5" Foreground="{StaticResource AccentCyanSoftBrush}" MaxWidth="115" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </Border>
+
+            <!-- Segmented Pill Switcher: Chat | Assisted | Agent -->
+            <Border Grid.Column="1"
+                    Background="{StaticResource SurfaceRecessedBrush}"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="7"
+                    Padding="2">
+              <StackPanel Orientation="Horizontal" Spacing="2">
+                <RadioButton Classes="PillTab" GroupName="AiOperatingModeGroup" IsChecked="{Binding IsChatMode, Mode=TwoWay}" Content="Chat" Padding="8,3" FontSize="10.5" ToolTip.Tip="Read-only engineering analysis"/>
+                <RadioButton Classes="PillTab" GroupName="AiOperatingModeGroup" IsChecked="{Binding IsAssistedMode, Mode=TwoWay}" Content="Assisted" Padding="8,3" FontSize="10.5" ToolTip.Tip="Propose diffs &amp; circuit changes with approval"/>
+                <RadioButton Classes="PillTab" GroupName="AiOperatingModeGroup" IsChecked="{Binding IsAgentMode, Mode=TwoWay}" Content="Agent" Padding="8,3" FontSize="10.5" ToolTip.Tip="Multi-step inspect, edit, compile &amp; simulate loop"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <!-- Live Context Pills Bar -->
+          <WrapPanel Orientation="Horizontal">
+            <TextBlock Text="CONTEXT:" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" LetterSpacing="0.8" VerticalAlignment="Center" Margin="0,2,6,2"/>
+            <ToggleButton Classes="ToolToggle" IsChecked="{Binding ShareActiveCode, Mode=TwoWay}" Content="Code" Padding="6,2" FontSize="10" Margin="0,1,4,1" ToolTip.Tip="Include active Arduino .ino firmware"/>
+            <ToggleButton Classes="ToolToggle" IsChecked="{Binding ShareCircuitStructure, Mode=TwoWay}" Content="Circuit" Padding="6,2" FontSize="10" Margin="0,1,4,1" ToolTip.Tip="Include schematic components, wires &amp; netlist"/>
+            <ToggleButton Classes="ToolToggle" IsChecked="{Binding ShareComponentProperties, Mode=TwoWay}" Content="Props" Padding="6,2" FontSize="10" Margin="0,1,4,1" ToolTip.Tip="Include selected component telemetry &amp; values"/>
+            <ToggleButton Classes="ToolToggle" IsChecked="{Binding ShareSimulationOutput, Mode=TwoWay}" Content="Sim &amp; UART" Padding="6,2" FontSize="10" Margin="0,1,4,1" ToolTip.Tip="Include live SPICE snapshot &amp; simulated UART"/>
+            <ToggleButton Classes="ToolToggle" IsChecked="{Binding ShareImportedDocuments, Mode=TwoWay}" Content="Docs" Padding="6,2" FontSize="10" Margin="0,1,0,1" ToolTip.Tip="Include imported datasheet RAG excerpts"/>
+          </WrapPanel>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- ==================== 2. SETTINGS / DOCS DRAWERS + QUICK CHIPS ==================== -->
+    <StackPanel Grid.Row="1">
+      <!-- AI Provider & Security Settings Drawer -->
+      <Border IsVisible="{Binding IsSettingsOpen}" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1" MaxHeight="390">
+        <ScrollViewer Padding="10">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="MicroHeader" Text="AI PROVIDER &amp; WINDOWS DPAPI CREDENTIALS"/>
+
+            <Grid ColumnDefinitions="85,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="5" ColumnSpacing="6">
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="Provider" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+              <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding ProviderOptions}" SelectedItem="{Binding SelectedProvider}" HorizontalAlignment="Stretch" FontSize="11"/>
+
+              <TextBlock Grid.Row="1" Grid.Column="0" Text="Model" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+              <TextBox Grid.Row="1" Grid.Column="1" Classes="DarkInput" Text="{Binding ModelName}" FontSize="11" PlaceholderText="e.g. gpt-4o-mini, claude-sonnet-4-20250514, gemini-2.5-flash"/>
+
+              <TextBlock Grid.Row="2" Grid.Column="0" Text="HTTPS Base" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+              <TextBox Grid.Row="2" Grid.Column="1" Classes="DarkInput" Text="{Binding CustomEndpoint}" FontSize="10.5" PlaceholderText="Optional https://... custom endpoint"/>
+
+              <TextBlock Grid.Row="3" Grid.Column="0" Text="API Key" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+              <TextBox Grid.Row="3" Grid.Column="1" Classes="DarkInput" Text="{Binding ApiKeyInput}" PasswordChar="•" FontSize="11" PlaceholderText="Stored encrypted via Windows DPAPI"/>
+            </Grid>
+
+            <Border Background="{StaticResource SurfacePrimaryBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="8,6">
+              <StackPanel Spacing="2">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Grid.Column="0" Text="{Binding ConnectionBadgeText}" FontSize="10.5" FontWeight="Bold" Foreground="{Binding ConnectionBadgeBrush}"/>
+                  <TextBlock Grid.Column="1" Text="{Binding MaskedKeyDisplay}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}"/>
+                </Grid>
+                <TextBlock Text="{Binding ConnectionStatusDetail}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="5">
+              <Button Grid.Column="0" Classes="AccentBtn" Command="{Binding TestAiConnectionCommand}" IsEnabled="{Binding !IsTestingConnection}" Content="Test" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="11" Padding="6,4"/>
+              <Button Grid.Column="1" Classes="ToolbarBtn" Command="{Binding SaveAiConfigurationCommand}" Content="Save" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="11" Padding="6,4"/>
+              <Button Grid.Column="2" Classes="DangerBtn" Command="{Binding RemoveAiApiKeyCommand}" IsEnabled="{Binding HasStoredApiKey}" Content="Remove Key" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="11" Padding="6,4"/>
+            </Grid>
+
+            <Border Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="0,2"/>
+            <TextBlock Classes="MicroHeader" Text="EXECUTION POLICY &amp; GUARDRAILS"/>
+
+            <WrapPanel Orientation="Horizontal">
+              <CheckBox IsChecked="{Binding ModelSupportsToolCalling}" Content="Tool Calling" FontSize="10.5" Margin="0,0,10,2"/>
+              <CheckBox IsChecked="{Binding EnableStreaming}" Content="Streaming" FontSize="10.5" Margin="0,0,10,2"/>
+              <CheckBox IsChecked="{Binding RequireApprovalForBuilds}" Content="Confirm Builds (Assisted)" FontSize="10.5" Margin="0,0,10,2"/>
+              <CheckBox IsChecked="{Binding RequireApprovalForSimulation}" Content="Confirm Sim (Assisted)" FontSize="10.5" Margin="0,0,10,2"/>
+              <CheckBox IsChecked="{Binding AgentAutoApplyFirmware}" Content="Agent Auto-Patch Code" FontSize="10.5" Margin="0,0,10,2"/>
+              <CheckBox IsChecked="{Binding AgentAutoApplyCircuitEdits}" Content="Agent Auto-Edit Circuit" FontSize="10.5" Margin="0,0,10,2"/>
+              <CheckBox IsChecked="{Binding AgentAutoRunBuilds}" Content="Agent Auto-Build" FontSize="10.5" Margin="0,0,10,2"/>
+              <CheckBox IsChecked="{Binding AgentAutoRunSimulation}" Content="Agent Auto-Sim" FontSize="10.5" Margin="0,0,10,2"/>
+              <CheckBox IsChecked="{Binding AllowBuildsInChatMode}" Content="Allow Confirmed Builds in Chat" FontSize="10.5" Margin="0,0,10,2"/>
+            </WrapPanel>
+
+            <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="4">
+              <StackPanel Grid.Column="0" Spacing="1">
+                <TextBlock Text="Steps" FontSize="9.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <TextBox Classes="DarkInput" Text="{Binding MaxAgentStepsText}" FontSize="10.5" Padding="4,3"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="1">
+                <TextBlock Text="Tools" FontSize="9.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <TextBox Classes="DarkInput" Text="{Binding MaxToolCallsText}" FontSize="10.5" Padding="4,3"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2" Spacing="1">
+                <TextBlock Text="Timeout(s)" FontSize="9.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <TextBox Classes="DarkInput" Text="{Binding TimeoutSecondsText}" FontSize="10.5" Padding="4,3"/>
+              </StackPanel>
+              <StackPanel Grid.Column="3" Spacing="1">
+                <TextBlock Text="Retries" FontSize="9.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <TextBox Classes="DarkInput" Text="{Binding MaxRetriesText}" FontSize="10.5" Padding="4,3"/>
+              </StackPanel>
+              <StackPanel Grid.Column="4" Spacing="1">
+                <TextBlock Text="Token Cap" FontSize="9.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <TextBox Classes="DarkInput" Text="{Binding TokenLimitText}" FontSize="10.5" Padding="4,3"/>
+              </StackPanel>
+            </Grid>
+
+            <CheckBox IsChecked="{Binding ShareCompilerLogs}" Content="Include Compiler Logs in Remote Context" FontSize="10.5"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+
+      <!-- Datasheets & Documentation Drawer -->
+      <Border IsVisible="{Binding IsDocsOpen}" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1" MaxHeight="340">
+        <ScrollViewer Padding="10">
+          <StackPanel Spacing="6">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Grid.Column="0" Classes="MicroHeader" Text="DATASHEETS &amp; TECHNICAL DOCS" VerticalAlignment="Center"/>
+              <Button Grid.Column="1" Classes="AccentBtn" Click="OnImportDocClicked" Content="Import PDF / Text" Padding="8,3" FontSize="10.5"/>
+            </Grid>
+            <TextBlock Text="{Binding DocStatusMessage}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+
+            <ItemsControl ItemsSource="{Binding ImportedDocuments}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ImportedDocumentItemVm">
+                  <Border Background="{StaticResource SurfaceElevatedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="7,5" Margin="0,2">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <StackPanel Grid.Column="0">
+                        <TextBlock Text="{Binding FileName}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Subtitle}" FontSize="9.5" Foreground="{StaticResource TextMutedBrush}"/>
+                      </StackPanel>
+                      <Button Grid.Column="1" Classes="DangerBtn" Tag="{Binding DocumentId}" Click="OnRemoveDocClicked" Content="✕" Padding="6,2" FontSize="10"/>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4">
+              <TextBox Grid.Column="0" Classes="DarkInput" Text="{Binding DocSearchQuery}" PlaceholderText="Search datasheet specs (e.g. max current, PWM)..." FontSize="10.5"/>
+              <Button Grid.Column="1" Classes="ToolbarBtn" Command="{Binding SearchDocumentsCommand}" Content="Search" Padding="7,3" FontSize="10.5"/>
+              <Button Grid.Column="2" Classes="AccentBtn" Command="{Binding AskAiAboutDocSearchCommand}" Content="Ask AI" Padding="7,3" FontSize="10.5"/>
+            </Grid>
+
+            <ItemsControl ItemsSource="{Binding DocSearchResults}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:DocumentSearchHitItemVm">
+                  <Border Background="{StaticResource SurfaceElevatedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="7" Margin="0,2">
+                    <StackPanel Spacing="2">
+                      <TextBlock Text="{Binding CitationHeader}" FontSize="9.8" FontWeight="Bold" Foreground="{StaticResource AccentCyanSoftBrush}"/>
+                      <TextBlock Text="{Binding Passage}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" MaxLines="4"/>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+
+      <!-- Quick Engineering Chips -->
+      <Border Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="8,6">
+        <WrapPanel Orientation="Horizontal">
+          <Button Classes="AiQuickBtn" Command="{Binding QuickExplainCircuitCommand}" IsEnabled="{Binding !IsBusy}" Content="Explain Circuit" Padding="7,3" FontSize="10" Margin="2"/>
+          <Button Classes="ToolbarBtn" Command="{Binding QuickAnalyzeCircuitCommand}" IsEnabled="{Binding !IsBusy}" Content="Analyze Faults" Padding="7,3" FontSize="10" Margin="2"/>
+          <Button Classes="ToolbarBtn" Command="{Binding QuickGenerateFirmwareCommand}" IsEnabled="{Binding !IsBusy}" Content="Generate Firmware" Padding="7,3" FontSize="10" Margin="2"/>
+          <Button Classes="ToolbarBtn" Command="{Binding QuickCheckCodeVsCircuitCommand}" IsEnabled="{Binding !IsBusy}" Content="Pin vs Code Check" Padding="7,3" FontSize="10" Margin="2"/>
+          <Button Classes="ToolbarBtn" Command="{Binding QuickDebugFirmwareCommand}" IsEnabled="{Binding !IsBusy}" Content="Debug Firmware" Padding="7,3" FontSize="10" Margin="2"/>
+          <Button Classes="ToolbarBtn" Command="{Binding QuickExplainSimulationCommand}" IsEnabled="{Binding !IsBusy}" Content="Explain Sim" Padding="7,3" FontSize="10" Margin="2"/>
+          <Button Classes="ToolbarBtn" Command="{Binding QuickExplainSelectedCommand}" IsEnabled="{Binding !IsBusy}" Content="Explain Part" Padding="7,3" FontSize="10" Margin="2"/>
+          <Button Classes="ToolbarBtn" Command="{Binding QuickOptimizeCircuitCommand}" IsEnabled="{Binding !IsBusy}" Content="Optimize" Padding="7,3" FontSize="10" Margin="2"/>
+          <Button Classes="ToolbarBtn" Command="{Binding QuickDiagnosticReportCommand}" IsEnabled="{Binding !IsBusy}" Content="Diagnostic Report" Padding="7,3" FontSize="10" Margin="2"/>
+        </WrapPanel>
+      </Border>
+    </StackPanel>
+
+    <!-- ==================== 3. CONVERSATION + AGENT TIMELINE + DIFF / CIRCUIT PREVIEWS ==================== -->
+    <ScrollViewer x:Name="ChatScrollViewer" Grid.Row="2" Padding="10">
+      <StackPanel Spacing="9">
+        <!-- Agent Execution Timeline Card -->
+        <Border IsVisible="{Binding IsAgentProgressVisible}" Background="{StaticResource SurfaceElevatedBrush}" BorderBrush="{StaticResource AccentAiGradient}" BorderThickness="1" CornerRadius="8" Padding="9">
+          <StackPanel Spacing="5">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Grid.Column="0" Text="{Binding AgentPhaseText}" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource AccentCyanSoftBrush}"/>
+              <TextBlock Grid.Column="1" Text="{Binding AgentStepProgressText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}"/>
+            </Grid>
+            <TextBlock Text="{Binding AgentOperationText}" FontSize="11" Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+            <TextBlock IsVisible="{Binding AgentActiveToolText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       Text="{Binding AgentActiveToolText}"
+                       FontFamily="{StaticResource TelemetryMonoFont}"
+                       FontSize="10"
+                       Foreground="{StaticResource AccentGoldBrush}"/>
+
+            <ItemsControl ItemsSource="{Binding PlanSteps}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:AiPlanStepItemVm">
+                  <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,1">
+                    <TextBlock Text="{Binding StatusSymbol}" FontSize="10.5" Foreground="{Binding StatusBrush}" Width="14"/>
+                    <TextBlock Text="{Binding Title}" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <ItemsControl ItemsSource="{Binding ToolTraces}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:AiToolTraceItemVm">
+                  <Border Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="6,4" Margin="0,1">
+                    <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="6">
+                      <TextBlock Grid.Column="0" Text="{Binding StatusLabel}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="9.5" FontWeight="Bold" Foreground="{Binding StatusBrush}" VerticalAlignment="Center"/>
+                      <TextBlock Grid.Column="1" Text="{Binding ToolName}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                      <TextBlock Grid.Column="2" Text="{Binding Summary}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock IsVisible="{Binding AgentVerificationText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       Text="{Binding AgentVerificationText}" FontSize="10" Foreground="{StaticResource StatusNominalBrush}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+
+        <!-- Inline Confirmation Request -->
+        <Border IsVisible="{Binding HasPendingConfirmation}" Background="{StaticResource AccentGoldTintBrush}" BorderBrush="{StaticResource AccentGoldBrush}" BorderThickness="1" CornerRadius="8" Padding="9">
+          <StackPanel Spacing="6">
+            <TextBlock Text="{Binding PendingConfirmationTitle}" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}"/>
+            <TextBlock Text="{Binding PendingConfirmationDescription}" FontSize="10.5" Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+              <Button Grid.Column="0" Classes="AccentBtn" Command="{Binding ApproveConfirmationCommand}" Content="Approve Action" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="6,5" FontSize="11"/>
+              <Button Grid.Column="1" Classes="DangerBtn" Command="{Binding RejectConfirmationCommand}" Content="Reject" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="6,5" FontSize="11"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Proposed Firmware Diff Card -->
+        <Border IsVisible="{Binding HasPendingFirmwareProposal}" Background="{StaticResource SurfaceElevatedBrush}" BorderBrush="{StaticResource AccentCyanSoftBrush}" BorderThickness="1" CornerRadius="8" Padding="9">
+          <StackPanel Spacing="6">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Grid.Column="0" Classes="MicroHeader" Text="PROPOSED FIRMWARE PATCH" Foreground="{StaticResource AccentCyanSoftBrush}"/>
+              <TextBlock Grid.Column="1" Text="{Binding FirmwareProposalTarget}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}"/>
+            </Grid>
+            <TextBlock Text="{Binding FirmwareProposalSummary}" FontSize="10.5" Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+            <Border Background="{StaticResource CanvasVoidBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" MaxHeight="200">
+              <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding FirmwareDiffLines}" Margin="4">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AiDiffLineItemVm">
+                      <Border Background="{Binding RowBackgroundBrush}" Padding="4,1.5">
+                        <Grid ColumnDefinitions="44,14,*" ColumnSpacing="4">
+                          <TextBlock Grid.Column="0" Text="{Binding LineNumbers}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="9.5" Foreground="{StaticResource TextMutedBrush}"/>
+                          <TextBlock Grid.Column="1" Text="{Binding Prefix}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" FontWeight="Bold" Foreground="{Binding TextBrush}"/>
+                          <TextBlock Grid.Column="2" Text="{Binding CodeText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{Binding TextBrush}"/>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </Border>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+              <Button Grid.Column="0" Classes="AccentBtn" Command="{Binding ApplyFirmwareProposalCommand}" Content="Apply Firmware Patch" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="6,5" FontSize="11"/>
+              <Button Grid.Column="1" Classes="DangerBtn" Command="{Binding RejectFirmwareProposalCommand}" Content="Reject" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="6,5" FontSize="11"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Revert Firmware Banner -->
+        <Border IsVisible="{Binding CanRevertLastFirmware}" Background="{StaticResource SurfaceElevatedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="8,5">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Text="Firmware patch applied (previous sketch cached)." FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+            <Button Grid.Column="1" Classes="ToolbarBtn" Command="{Binding RevertLastFirmwareCommand}" Content="Revert" Padding="8,3" FontSize="10.5"/>
+          </Grid>
+        </Border>
+
+        <!-- Proposed Circuit Modification Card -->
+        <Border IsVisible="{Binding HasPendingCircuitProposal}" Background="{StaticResource SurfaceElevatedBrush}" BorderBrush="{StaticResource StatusNominalBrush}" BorderThickness="1" CornerRadius="8" Padding="9">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="MicroHeader" Text="PROPOSED CIRCUIT MODIFICATIONS" Foreground="{StaticResource StatusNominalBrush}"/>
+            <TextBlock Text="{Binding CircuitProposalSummary}" FontSize="10.5" Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+            <ItemsControl ItemsSource="{Binding CircuitOperations}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,1"/>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ItemsControl ItemsSource="{Binding CircuitValidationMessages}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding}" FontSize="9.8" Foreground="{StaticResource StatusNominalBrush}" TextWrapping="Wrap"/>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+              <Button Grid.Column="0" Classes="AccentBtn" Command="{Binding ApplyCircuitProposalCommand}" IsEnabled="{Binding CircuitProposalValid}" Content="Apply Circuit Edits" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="6,5" FontSize="11"/>
+              <Button Grid.Column="1" Classes="DangerBtn" Command="{Binding RejectCircuitProposalCommand}" Content="Reject" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="6,5" FontSize="11"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Chat Conversation Turns -->
+        <Border IsVisible="{Binding !ChatTurns.Count}" CornerRadius="10" Padding="15"
+                Background="{StaticResource SurfaceElevatedBrush}" BorderBrush="{StaticResource BorderSpecularBrush}" BorderThickness="1">
+          <StackPanel Spacing="8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Data="{StaticResource IconAiSparkle}" Width="16" Height="16" Stretch="Uniform"
+                    Stroke="{StaticResource AccentAiGradient}" StrokeThickness="1.5"/>
+              <TextBlock Text="Explore your circuit" FontWeight="SemiBold" FontSize="13"/>
+            </StackPanel>
+            <TextBlock Text="Select a part on the canvas and choose Explain Part, or ask about the whole circuit below."
+                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap"/>
+            <Border Height="1" Background="{StaticResource BorderSubtleBrush}"/>
+            <TextBlock Text="Review the context chips above to control what you share with the provider."
+                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <ItemsControl ItemsSource="{Binding ChatTurns}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:AiChatTurnItemVm">
+              <StackPanel Margin="0,3">
+                <!-- User Turn -->
+                <Border IsVisible="{Binding IsUser}" Background="{StaticResource SurfaceHoverBrush}" BorderBrush="{StaticResource AccentCyanSoftBrush}" BorderThickness="1" CornerRadius="9" Padding="9,7" Margin="20,0,0,0">
+                  <StackPanel Spacing="3">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Grid.Column="0" Text="{Binding RoleLabel}" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}"/>
+                      <TextBlock Grid.Column="1" Text="{Binding TimestampText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="9" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </Grid>
+                    <SelectableTextBlock Text="{Binding MessageText}" FontSize="11.5" Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Border>
+
+                <!-- EmbedSense AI Copilot Turn -->
+                <Border IsVisible="{Binding IsAssistant}" Background="{StaticResource SurfaceElevatedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="9" Padding="9,7" Margin="0,0,6,0">
+                  <StackPanel Spacing="5">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                        <Path Data="{StaticResource IconAiSparkle}" Width="11" Height="11" Stretch="Uniform" Stroke="{StaticResource AccentVioletBrush}" StrokeThickness="1.5"/>
+                        <TextBlock Text="{Binding RoleLabel}" FontSize="9.8" FontWeight="Bold" Foreground="{StaticResource AccentCyanSoftBrush}"/>
+                      </StackPanel>
+                      <TextBlock Grid.Column="1" Text="{Binding TimestampText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="9" Foreground="{StaticResource TextMutedBrush}"/>
+                    </Grid>
+                    <SelectableTextBlock Text="{Binding MessageText}" FontSize="11.5" Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+
+                    <Border IsVisible="{Binding HasToolBadges}" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="6,3.5">
+                      <TextBlock Text="{Binding ToolBadgesText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="9.8" Foreground="{StaticResource AccentCyanSoftBrush}" TextWrapping="Wrap"/>
+                    </Border>
+
+                    <ItemsControl IsVisible="{Binding HasFindings}" ItemsSource="{Binding Findings}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AiFindingItemVm">
+                          <Border Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{Binding BorderBrush}" BorderThickness="2.5,0,0,0" CornerRadius="5" Padding="7,4" Margin="0,2">
+                            <StackPanel Spacing="2">
+                              <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Border Background="{Binding BadgeBrush}" CornerRadius="3" Padding="4,1">
+                                  <TextBlock Text="{Binding SourceBadge}" FontSize="8.5" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                </Border>
+                                <TextBlock Text="{Binding Title}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                              </StackPanel>
+                              <TextBlock Text="{Binding Detail}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                          </Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock IsVisible="{Binding HasContextRefs}" Text="{Binding ContextRefsText}" FontSize="9.5" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Border>
+
+                <!-- Error Turn -->
+                <Border IsVisible="{Binding IsError}" Background="{StaticResource StatusFaultTintBrush}" BorderBrush="{StaticResource StatusFaultBrush}" BorderThickness="1" CornerRadius="9" Padding="9,7">
+                  <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding RoleLabel}" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource StatusFaultBrush}"/>
+                    <SelectableTextBlock Text="{Binding MessageText}" FontSize="11" Foreground="#FECACA" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- ==================== 4. COPILOT COMPOSER INPUT BAR ==================== -->
+    <Border Grid.Row="3" Background="{StaticResource SurfaceElevatedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="10,8">
+      <StackPanel Spacing="6">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Grid.Column="0" Text="{Binding ContextSharingSummaryText}" FontSize="9.5" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Grid.Column="1" Text="{Binding SessionTokenSummaryText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="9.5" Foreground="{StaticResource TextMutedBrush}"/>
+        </Grid>
+
+        <TextBox x:Name="PromptInputBox"
+                 Classes="DarkInput"
+                 Text="{Binding PromptInput}"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 MinHeight="56"
+                 MaxHeight="120"
+                 FontSize="11.5"
+                 PlaceholderText="Ask EmbedSense AI Copilot about this circuit, pins, or firmware... (Enter=Send)"
+                 KeyDown="OnPromptInputKeyDown"/>
+
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="5">
+          <Button Grid.Column="0" Classes="AccentBtn" Command="{Binding SendPromptCommand}" IsVisible="{Binding !IsBusy}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,6" FontSize="11.5">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Path Data="{StaticResource IconAiSparkle}" Width="12" Height="12" Stretch="Uniform" Stroke="#FFFFFF" StrokeThickness="1.6"/>
+              <TextBlock Text="Send to EmbedSense AI" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="0" Classes="DangerBtn" Command="{Binding StopGenerationCommand}" IsVisible="{Binding IsBusy}" Content="Stop Generation" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,6" FontSize="11.5"/>
+          <Button Grid.Column="1" Classes="ToolbarBtn" Command="{Binding ClearConversationCommand}" Content="Clear" Padding="9,6" FontSize="11"/>
+          <Button Grid.Column="2" Classes="ToolbarBtn" Command="{Binding ToggleSettingsCommand}" Content="Keys" Padding="9,6" FontSize="11" ToolTip.Tip="Configure AI provider, DPAPI key &amp; context sharing"/>
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

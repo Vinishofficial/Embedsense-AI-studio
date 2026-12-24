@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 240" width="380" height="240">
+  <defs>
+    <linearGradient id="unoPcb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00838F"/>
+      <stop offset="55%" stop-color="#006B76"/>
+      <stop offset="100%" stop-color="#004D56"/>
+    </linearGradient>
+    <linearGradient id="usbMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <linearGradient id="icBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D333B"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main Uno R3 PCB Body -->
+  <path d="M 16 14 L 352 14 L 368 30 L 368 102 L 374 108 L 374 214 L 362 226 L 16 226 Z"
+        fill="url(#unoPcb)" stroke="#38BDF8" stroke-width="1.5"/>
+  <!-- Inner silkscreen perimeter -->
+  <rect x="22" y="22" width="338" height="196" rx="4" fill="none" stroke="#4DD0E1" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- Mounting Holes -->
+  <circle cx="34" cy="34" r="5" fill="#0E1117" stroke="#EAB308" stroke-width="1.6"/>
+  <circle cx="354" cy="40" r="5" fill="#0E1117" stroke="#EAB308" stroke-width="1.6"/>
+  <circle cx="48" cy="212" r="5" fill="#0E1117" stroke="#EAB308" stroke-width="1.6"/>
+  <circle cx="354" cy="212" r="5" fill="#0E1117" stroke="#EAB308" stroke-width="1.6"/>
+
+  <!-- USB-B Port -->
+  <rect x="0" y="42" width="54" height="54" rx="3" fill="url(#usbMetal)" stroke="#475569" stroke-width="1.5"/>
+  <rect x="4" y="49" width="38" height="40" rx="2" fill="#CBD5E1" stroke="#64748B" stroke-width="1"/>
+  <rect x="8" y="55" width="12" height="28" rx="1" fill="#1E293B"/>
+
+  <!-- Barrel Power Jack -->
+  <rect x="0" y="156" width="58" height="48" rx="3" fill="#18181B" stroke="#52525B" stroke-width="1.5"/>
+  <rect x="6" y="164" width="42" height="32" rx="2" fill="#27272A"/>
+  <circle cx="18" cy="180" r="6" fill="#94A3B8"/>
+
+  <!-- Reset Button -->
+  <rect x="52" y="108" width="22" height="22" rx="3" fill="#CBD5E1" stroke="#475569" stroke-width="1.2"/>
+  <circle cx="63" cy="119" r="6" fill="#EF4444" stroke="#991B1B" stroke-width="1"/>
+  <text x="63" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" font-weight="bold" fill="#E2E8F0" text-anchor="middle">RST</text>
+
+  <!-- 16 MHz Crystal -->
+  <rect x="92" y="110" width="36" height="16" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
+  <text x="110" y="121" font-family="Consolas, monospace" font-size="6.5" font-weight="bold" fill="#1E293B" text-anchor="middle">16.000</text>
+
+  <!-- Voltage Regulator & Caps -->
+  <rect x="68" y="152" width="22" height="26" rx="2" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+  <rect x="72" y="145" width="14" height="7" fill="#94A3B8"/>
+  <circle cx="106" cy="166" r="9" fill="#CBD5E1" stroke="#475569" stroke-width="1.2"/>
+  <path d="M 97 166 A 9 9 0 0 1 115 166 Z" fill="#1E293B"/>
+  <circle cx="128" cy="166" r="9" fill="#CBD5E1" stroke="#475569" stroke-width="1.2"/>
+  <path d="M 119 166 A 9 9 0 0 1 137 166 Z" fill="#1E293B"/>
+
+  <!-- ATmega328P DIP-28 Microcontroller -->
+  <g>
+    <!-- Top/Bottom DIP pins -->
+    <rect x="166" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="178" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="190" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="202" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="214" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="226" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="238" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="250" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="262" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="274" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="286" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="298" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="310" y="111" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="322" y="111" width="6" height="7" fill="#E2E8F0"/>
+
+    <rect x="166" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="178" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="190" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="202" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="214" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="226" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="238" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="250" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="262" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="274" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="286" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="298" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="310" y="160" width="6" height="7" fill="#E2E8F0"/>
+    <rect x="322" y="160" width="6" height="7" fill="#E2E8F0"/>
+
+    <rect x="160" y="117" width="174" height="44" rx="3" fill="url(#icBody)" stroke="#475569" stroke-width="1.2"/>
+    <path d="M 160 133 A 6 6 0 0 1 160 145" fill="#0E1117" stroke="#475569" stroke-width="1"/>
+    <text x="250" y="143" font-family="Consolas, monospace" font-size="10.5" font-weight="bold" fill="#CBD5E1" text-anchor="middle">ATMEGA328P-PU</text>
+  </g>
+
+  <!-- ICSP 6-pin Header -->
+  <rect x="342" y="114" width="22" height="34" rx="2" fill="#0F172A" stroke="#475569" stroke-width="1"/>
+  <circle cx="348" cy="122" r="2.2" fill="#FACC15"/>
+  <circle cx="358" cy="122" r="2.2" fill="#FACC15"/>
+  <circle cx="348" cy="131" r="2.2" fill="#FACC15"/>
+  <circle cx="358" cy="131" r="2.2" fill="#FACC15"/>
+  <circle cx="348" cy="140" r="2.2" fill="#FACC15"/>
+  <circle cx="358" cy="140" r="2.2" fill="#FACC15"/>
+
+  <!-- Silkscreen Branding -->
+  <rect x="186" y="64" width="96" height="26" rx="4" fill="#004D56" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.2"/>
+  <text x="234" y="81" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">UNO R3</text>
+  <text x="234" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="bold" fill="#B2EBF2" text-anchor="middle">ARDUINO COMPATIBLE</text>
+
+  <!-- Onboard SMD LED Pads (L, TX, RX, PWR) -->
+  <rect x="118" y="59" width="12" height="7" rx="1" fill="#1E293B" stroke="#94A3B8" stroke-width="0.8"/>
+  <text x="106" y="65" font-family="Consolas, monospace" font-size="7.5" font-weight="bold" fill="#F8FAFC" text-anchor="end">L</text>
+
+  <rect x="118" y="75" width="12" height="7" rx="1" fill="#1E293B" stroke="#94A3B8" stroke-width="0.8"/>
+  <text x="106" y="81" font-family="Consolas, monospace" font-size="7.5" font-weight="bold" fill="#F8FAFC" text-anchor="end">TX</text>
+
+  <rect x="118" y="91" width="12" height="7" rx="1" fill="#1E293B" stroke="#94A3B8" stroke-width="0.8"/>
+  <text x="106" y="97" font-family="Consolas, monospace" font-size="7.5" font-weight="bold" fill="#F8FAFC" text-anchor="end">RX</text>
+
+  <rect x="304" y="72" width="12" height="7" rx="1" fill="#1E293B" stroke="#94A3B8" stroke-width="0.8"/>
+  <text x="322" y="78" font-family="Consolas, monospace" font-size="7.5" font-weight="bold" fill="#F8FAFC">ON</text>
+
+  <!-- Top Digital Header Strip (Y=20, X=40..340 step 20) -->
+  <rect x="31" y="13" width="318" height="14" rx="2" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <g fill="#EAB308" stroke="#0F172A" stroke-width="0.8">
+    <rect x="36" y="16" width="8" height="8" rx="1"/>
+    <rect x="56" y="16" width="8" height="8" rx="1"/>
+    <rect x="76" y="16" width="8" height="8" rx="1"/>
+    <rect x="96" y="16" width="8" height="8" rx="1"/>
+    <rect x="116" y="16" width="8" height="8" rx="1"/>
+    <rect x="136" y="16" width="8" height="8" rx="1"/>
+    <rect x="156" y="16" width="8" height="8" rx="1"/>
+    <rect x="176" y="16" width="8" height="8" rx="1"/>
+    <rect x="196" y="16" width="8" height="8" rx="1"/>
+    <rect x="216" y="16" width="8" height="8" rx="1"/>
+    <rect x="236" y="16" width="8" height="8" rx="1"/>
+    <rect x="256" y="16" width="8" height="8" rx="1"/>
+    <rect x="276" y="16" width="8" height="8" rx="1"/>
+    <rect x="296" y="16" width="8" height="8" rx="1"/>
+    <rect x="316" y="16" width="8" height="8" rx="1"/>
+    <rect x="336" y="16" width="8" height="8" rx="1"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="7" font-weight="bold" fill="#F8FAFC" text-anchor="middle">
+    <text x="40" y="36">AREF</text>
+    <text x="60" y="36">GND</text>
+    <text x="80" y="36">13</text>
+    <text x="100" y="36">12</text>
+    <text x="120" y="36">~11</text>
+    <text x="140" y="36">~10</text>
+    <text x="160" y="36">~9</text>
+    <text x="180" y="36">8</text>
+    <text x="200" y="36">7</text>
+    <text x="220" y="36">~6</text>
+    <text x="240" y="36">~5</text>
+    <text x="260" y="36">4</text>
+    <text x="280" y="36">~3</text>
+    <text x="300" y="36">2</text>
+    <text x="320" y="36">TX1</text>
+    <text x="340" y="36">RX0</text>
+  </g>
+  <text x="200" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="bold" fill="#A5F3FC" text-anchor="middle">DIGITAL (PWM~)</text>
+
+  <!-- Bottom Power Header Strip (Y=220, X=80..180 step 20) -->
+  <rect x="71" y="213" width="118" height="14" rx="2" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <g fill="#EAB308" stroke="#0F172A" stroke-width="0.8">
+    <rect x="76" y="216" width="8" height="8" rx="1"/>
+    <rect x="96" y="216" width="8" height="8" rx="1"/>
+    <rect x="116" y="216" width="8" height="8" rx="1"/>
+    <rect x="136" y="216" width="8" height="8" rx="1"/>
+    <rect x="156" y="216" width="8" height="8" rx="1"/>
+    <rect x="176" y="216" width="8" height="8" rx="1"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="6.8" font-weight="bold" fill="#F8FAFC" text-anchor="middle">
+    <text x="80" y="208">RST</text>
+    <text x="100" y="208">3.3V</text>
+    <text x="120" y="208">5V</text>
+    <text x="140" y="208">GND</text>
+    <text x="160" y="208">GND</text>
+    <text x="180" y="208">VIN</text>
+  </g>
+  <text x="130" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="bold" fill="#A5F3FC" text-anchor="middle">POWER</text>
+
+  <!-- Bottom Analog Header Strip (Y=220, X=240..340 step 20) -->
+  <rect x="231" y="213" width="118" height="14" rx="2" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <g fill="#EAB308" stroke="#0F172A" stroke-width="0.8">
+    <rect x="236" y="216" width="8" height="8" rx="1"/>
+    <rect x="256" y="216" width="8" height="8" rx="1"/>
+    <rect x="276" y="216" width="8" height="8" rx="1"/>
+    <rect x="296" y="216" width="8" height="8" rx="1"/>
+    <rect x="316" y="216" width="8" height="8" rx="1"/>
+    <rect x="336" y="216" width="8" height="8" rx="1"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="7" font-weight="bold" fill="#F8FAFC" text-anchor="middle">
+    <text x="240" y="208">A0</text>
+    <text x="260" y="208">A1</text>
+    <text x="280" y="208">A2</text>
+    <text x="300" y="208">A3</text>
+    <text x="320" y="208">A4</text>
+    <text x="340" y="208">A5</text>
+  </g>
+  <text x="290" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="bold" fill="#A5F3FC" text-anchor="middle">ANALOG IN</text>
+</svg>

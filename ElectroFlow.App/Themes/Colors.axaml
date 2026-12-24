@@ -1,0 +1,78 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- ==================== EMBEDSENSE AI STUDIO: OBSIDIAN TELEMETRY & PRECISION GLASS ==================== -->
+  <Color x:Key="CanvasVoidColor">#050911</Color>
+  <Color x:Key="ShellBaseColor">#080D17</Color>
+  <Color x:Key="SurfacePrimaryColor">#0D1422</Color>
+  <Color x:Key="SurfaceElevatedColor">#121C2E</Color>
+  <Color x:Key="SurfaceHoverColor">#19273E</Color>
+  <Color x:Key="SurfaceRecessedColor">#070C15</Color>
+  <Color x:Key="GlassHudFillColor">#D90D1524</Color>
+  <Color x:Key="BorderSubtleColor">#1C2A40</Color>
+
+  <Color x:Key="AccentCyanColor">#00E5FF</Color>
+  <Color x:Key="AccentCyanSoftColor">#22D3EE</Color>
+  <Color x:Key="AccentBlueColor">#3B82F6</Color>
+  <Color x:Key="AccentBlueSoftColor">#60A5FA</Color>
+  <Color x:Key="AccentVioletColor">#A78BFA</Color>
+  <Color x:Key="AccentGoldColor">#F59E0B</Color>
+  <Color x:Key="StatusNominalColor">#10B981</Color>
+  <Color x:Key="StatusFaultColor">#FB7185</Color>
+
+  <Color x:Key="TextPrimaryColor">#EDF4FC</Color>
+  <Color x:Key="TextSecondaryColor">#8EA3BD</Color>
+  <Color x:Key="TextMutedColor">#4E627A</Color>
+
+  <!-- Core Surface Brushes -->
+  <SolidColorBrush x:Key="CanvasVoidBrush" Color="{StaticResource CanvasVoidColor}"/>
+  <SolidColorBrush x:Key="ShellBaseBrush" Color="{StaticResource ShellBaseColor}"/>
+  <SolidColorBrush x:Key="SurfacePrimaryBrush" Color="{StaticResource SurfacePrimaryColor}"/>
+  <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="{StaticResource SurfaceElevatedColor}"/>
+  <SolidColorBrush x:Key="SurfaceHoverBrush" Color="{StaticResource SurfaceHoverColor}"/>
+  <SolidColorBrush x:Key="SurfaceRecessedBrush" Color="{StaticResource SurfaceRecessedColor}"/>
+  <SolidColorBrush x:Key="GlassHudFillBrush" Color="{StaticResource GlassHudFillColor}"/>
+  <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}"/>
+
+  <!-- 1px Machined Top-Edge Highlight Border -->
+  <LinearGradientBrush x:Key="BorderSpecularBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#334C70"/>
+    <GradientStop Offset="1" Color="#1A283D"/>
+  </LinearGradientBrush>
+
+  <!-- Brand & Telemetry Accent Brushes -->
+  <SolidColorBrush x:Key="AccentCyanBrush" Color="{StaticResource AccentCyanColor}"/>
+  <SolidColorBrush x:Key="AccentCyanSoftBrush" Color="{StaticResource AccentCyanSoftColor}"/>
+  <SolidColorBrush x:Key="AccentBlueBrush" Color="{StaticResource AccentBlueColor}"/>
+  <SolidColorBrush x:Key="AccentBlueSoftBrush" Color="{StaticResource AccentBlueSoftColor}"/>
+  <SolidColorBrush x:Key="AccentVioletBrush" Color="{StaticResource AccentVioletColor}"/>
+  <SolidColorBrush x:Key="AccentGoldBrush" Color="{StaticResource AccentGoldColor}"/>
+  <SolidColorBrush x:Key="StatusNominalBrush" Color="{StaticResource StatusNominalColor}"/>
+  <SolidColorBrush x:Key="StatusFaultBrush" Color="{StaticResource StatusFaultColor}"/>
+
+  <!-- Exclusive EmbedSense AI Gradient -->
+  <LinearGradientBrush x:Key="AccentAiGradient" StartPoint="0%,0%" EndPoint="100%,0%">
+    <GradientStop Offset="0" Color="#22D3EE"/>
+    <GradientStop Offset="1" Color="#A78BFA"/>
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="AccentAiVerticalGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#22D3EE"/>
+    <GradientStop Offset="1" Color="#A78BFA"/>
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="AccentAiSubtleFillBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#2022D3EE"/>
+    <GradientStop Offset="1" Color="#20A78BFA"/>
+  </LinearGradientBrush>
+
+  <!-- Subtle Tinted Status Fills -->
+  <SolidColorBrush x:Key="AccentCyanTintBrush" Color="#1800E5FF"/>
+  <SolidColorBrush x:Key="StatusNominalTintBrush" Color="#1A10B981"/>
+  <SolidColorBrush x:Key="StatusFaultTintBrush" Color="#26FB7185"/>
+  <SolidColorBrush x:Key="AccentGoldTintBrush" Color="#1EF59E0B"/>
+
+  <!-- Typography Brushes -->
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+  <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
+</ResourceDictionary>

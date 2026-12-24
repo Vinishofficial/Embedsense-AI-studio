@@ -1,0 +1,45 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- ==================== TACTILE CUBIC-EASE-OUT MICRO-INTERACTIONS ==================== -->
+  <Style Selector="Button.ToolbarBtn, Button.HudBtn, Button.AccentBtn, Button.DangerBtn, Button.AiQuickBtn">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.12" Easing="CubicEaseOut"/>
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.12" Easing="CubicEaseOut"/>
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <Style Selector="ToggleButton.ToolToggle, ToggleButton.RailBtn, RadioButton.PillTab, RadioButton.FilterChip">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" Easing="CubicEaseOut"/>
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.15" Easing="CubicEaseOut"/>
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <Style Selector="Border.SpecTileCard">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.13" Easing="CubicEaseOut"/>
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.13" Easing="CubicEaseOut"/>
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <Style Selector="Border.AnimatedPanel">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.17" Easing="CubicEaseOut"/>
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <!-- Reduce Motion Accessibility Override -->
+  <Style Selector="Window.reduce-motion Button.ToolbarBtn, Window.reduce-motion Button.HudBtn, Window.reduce-motion Button.AccentBtn, Window.reduce-motion Button.DangerBtn, Window.reduce-motion Button.AiQuickBtn, Window.reduce-motion ToggleButton.ToolToggle, Window.reduce-motion ToggleButton.RailBtn, Window.reduce-motion RadioButton.PillTab, Window.reduce-motion RadioButton.FilterChip, Window.reduce-motion Border.SpecTileCard, Window.reduce-motion Border.AnimatedPanel">
+    <Setter Property="Transitions">
+      <Transitions/>
+    </Setter>
+  </Style>
+</Styles>

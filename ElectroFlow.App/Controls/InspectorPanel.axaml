@@ -1,0 +1,306 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ElectroFlow.App.ViewModels"
+             x:Class="ElectroFlow.App.Controls.InspectorPanel"
+             x:DataType="vm:MainWindowViewModel"
+             Background="{StaticResource SurfacePrimaryBrush}">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="12,10,12,16" Spacing="10">
+
+      <!-- ==================== SELECTED COMPONENT WORKSPACE ==================== -->
+      <StackPanel IsVisible="{Binding HasSelection}" Spacing="10">
+
+        <!-- Component Hero Card -->
+        <Border Classes="InspectorCard">
+          <StackPanel Spacing="9">
+            <Grid ColumnDefinitions="56,*" ColumnSpacing="10">
+              <Border Grid.Column="0"
+                      Width="56" Height="56"
+                      Background="{StaticResource SurfaceRecessedBrush}"
+                      BorderBrush="{StaticResource BorderSubtleBrush}"
+                      BorderThickness="1"
+                      CornerRadius="8"
+                      Padding="5">
+                <Image Source="{Binding SelectedComponentThumbnail}" Stretch="Uniform"/>
+              </Border>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                  <Border Background="{StaticResource AccentCyanTintBrush}"
+                          BorderBrush="{StaticResource AccentCyanSoftBrush}"
+                          BorderThickness="1"
+                          CornerRadius="5"
+                          Padding="6,1">
+                    <TextBlock Text="{Binding SelectedDesignator}"
+                               FontFamily="{StaticResource TelemetryMonoFont}"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource AccentCyanBrush}"/>
+                  </Border>
+                  <TextBlock Text="{Binding SelectedTypeName}"
+                             FontSize="13.5"
+                             FontWeight="SemiBold"
+                             Foreground="{StaticResource TextPrimaryBrush}"
+                             TextTrimming="CharacterEllipsis"
+                             VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Text="{Binding SelectedFootprintText}"
+                           FontSize="11"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding SelectedModel3DText}"
+                           FontFamily="{StaticResource TelemetryMonoFont}"
+                           FontSize="10"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </Grid>
+
+            <!-- Hero Quick Actions -->
+            <WrapPanel Orientation="Horizontal">
+              <Button Classes="ToolbarBtn" Margin="0,0,5,4" Padding="8,4" Command="{Binding RotateSelectedCommand}" ToolTip.Tip="Rotate 90° clockwise (R)">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <Path Data="{StaticResource IconRotate}" Width="11.5" Height="11.5" Stretch="Uniform" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.5"/>
+                  <TextBlock Text="Rotate" FontSize="11"/>
+                </StackPanel>
+              </Button>
+              <Button Classes="ToolbarBtn" Margin="0,0,5,4" Padding="8,4" Command="{Binding InspectSelected3DCommand}" ToolTip.Tip="Inspect interactive 3D hardware package">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <Path Data="{StaticResource IconCube}" Width="11.5" Height="11.5" Stretch="Uniform" Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.5"/>
+                  <TextBlock Text="3D Package" FontSize="11"/>
+                </StackPanel>
+              </Button>
+              <Button Classes="ToolbarBtn" Margin="0,0,5,4" Padding="8,4" Command="{Binding Attach3DModelCommand}" ToolTip.Tip="Attach .STEP, .OBJ, .STL, or .WRL 3D model">
+                <TextBlock Text="Attach 3D" FontSize="11"/>
+              </Button>
+              <Button Classes="AiQuickBtn" Margin="0,0,5,4" Padding="8,4" Command="{Binding AskAiAboutSelectedCommand}" ToolTip.Tip="Ask EmbedSense AI Copilot about this component">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <Path Data="{StaticResource IconAiSparkle}" Width="11.5" Height="11.5" Stretch="Uniform" Stroke="{StaticResource AccentCyanBrush}" StrokeThickness="1.5"/>
+                  <TextBlock Text="Ask AI" FontSize="11"/>
+                </StackPanel>
+              </Button>
+              <Button Classes="DangerBtn" Margin="0,0,0,4" Padding="7,4" Command="{Binding DeleteSelectedCommand}" ToolTip.Tip="Delete component (Del)">
+                <Path Data="{StaticResource IconDelete}" Width="11.5" Height="11.5" Stretch="Uniform" Stroke="{StaticResource StatusFaultBrush}" StrokeThickness="1.5"/>
+              </Button>
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Live Telemetry Strip (3 Readout Cards) -->
+        <StackPanel Spacing="5">
+          <TextBlock Classes="MicroHeader" Text="LIVE TELEMETRY"/>
+          <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+            <Border Grid.Column="0" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="7" Padding="8,7">
+              <StackPanel Spacing="2">
+                <TextBlock Text="VOLTAGE" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" LetterSpacing="0.8"/>
+                <TextBlock Text="{Binding SelectedVoltageReadout}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="12.5" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}"/>
+              </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="7" Padding="8,7">
+              <StackPanel Spacing="2">
+                <TextBlock Text="CURRENT" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" LetterSpacing="0.8"/>
+                <TextBlock Text="{Binding SelectedCurrentReadout}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="12.5" FontWeight="Bold" Foreground="{StaticResource StatusNominalBrush}"/>
+              </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="7" Padding="8,7">
+              <StackPanel Spacing="2">
+                <TextBlock Text="POWER / STATE" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" LetterSpacing="0.8"/>
+                <TextBlock Text="{Binding SelectedPowerReadout}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <Border Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="8,6">
+            <TextBlock Text="{Binding SelectedTelemetryText}"
+                       FontFamily="{StaticResource TelemetryMonoFont}"
+                       FontSize="10.8"
+                       Foreground="{StaticResource AccentCyanSoftBrush}"
+                       TextWrapping="Wrap"/>
+          </Border>
+        </StackPanel>
+
+        <!-- Parameters Group -->
+        <Border Classes="InspectorCard">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="MicroHeader" Text="COMPONENT PARAMETERS"/>
+
+            <!-- Designator -->
+            <Grid ColumnDefinitions="106,*">
+              <TextBlock Grid.Column="0" Text="Designator" VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <TextBox Grid.Column="1" Classes="DarkInput" Text="{Binding SelectedDesignator, Mode=TwoWay}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11.5"/>
+            </Grid>
+
+            <TextBlock IsVisible="{Binding ArtworkWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       Text="{Binding ArtworkWarning}" TextWrapping="Wrap" Foreground="#FBBF24"/>
+            <TextBlock IsVisible="{Binding ShowUnmodeled}" TextWrapping="Wrap" Foreground="#FBBF24"
+                       Text="Symbol and pin loads only. No functional simulation model."/>
+            <TextBlock Text="{Binding SensorDescription}" TextWrapping="Wrap" Foreground="#86EFAC"
+                       IsVisible="{Binding SensorDescription, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+            <StackPanel IsVisible="{Binding ShowSensorInputs}" Spacing="5">
+              <TextBlock Text="Temperature (°C)"/>
+              <TextBox Classes="DarkInput" Text="{Binding TemperatureInput, Mode=TwoWay}"/>
+              <TextBlock Text="Humidity (% RH)"/>
+              <TextBox Classes="DarkInput" Text="{Binding HumidityInput, Mode=TwoWay}"/>
+            </StackPanel>
+
+            <!-- Resistance -->
+            <Grid ColumnDefinitions="106,*,Auto" IsVisible="{Binding ShowResistance}">
+              <TextBlock Grid.Column="0" Text="Resistance" VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <TextBox Grid.Column="1" Classes="DarkInput" Text="{Binding ResistanceInput, Mode=TwoWay}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11.5"/>
+              <Border Grid.Column="2" Margin="5,0,0,0" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="7,4" VerticalAlignment="Center">
+                <TextBlock Text="Ω" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+              </Border>
+            </Grid>
+
+            <!-- Voltage -->
+            <Grid ColumnDefinitions="106,*,Auto" IsVisible="{Binding ShowVoltage}">
+              <TextBlock Grid.Column="0" Text="DC Voltage" VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <TextBox Grid.Column="1" Classes="DarkInput" Text="{Binding VoltageInput, Mode=TwoWay}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11.5"/>
+              <Border Grid.Column="2" Margin="5,0,0,0" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="7,4" VerticalAlignment="Center">
+                <TextBlock Text="V" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+              </Border>
+            </Grid>
+
+            <!-- Capacitance -->
+            <Grid ColumnDefinitions="106,*,Auto" IsVisible="{Binding ShowCapacitance}">
+              <TextBlock Grid.Column="0" Text="Capacitance" VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <TextBox Grid.Column="1" Classes="DarkInput" Text="{Binding CapacitanceInput, Mode=TwoWay}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11.5"/>
+              <Border Grid.Column="2" Margin="5,0,0,0" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="7,4" VerticalAlignment="Center">
+                <TextBlock Text="µF" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+              </Border>
+            </Grid>
+
+            <!-- LED Options -->
+            <Grid ColumnDefinitions="106,*" IsVisible="{Binding ShowLedOptions}">
+              <TextBlock Grid.Column="0" Text="LED Color" VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <ComboBox Grid.Column="1" ItemsSource="{Binding LedColorOptions}" SelectedItem="{Binding SelectedLedColor, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+            </Grid>
+
+            <Grid ColumnDefinitions="106,*,Auto" IsVisible="{Binding ShowLedOptions}">
+              <TextBlock Grid.Column="0" Text="Forward Vf" VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <TextBox Grid.Column="1" Classes="DarkInput" Text="{Binding LedForwardVoltageInput, Mode=TwoWay}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11.5"/>
+              <Border Grid.Column="2" Margin="5,0,0,0" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="7,4" VerticalAlignment="Center">
+                <TextBlock Text="V" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+              </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="106,*,Auto" IsVisible="{Binding ShowLedOptions}">
+              <TextBlock Grid.Column="0" Text="Max Rating" VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <TextBox Grid.Column="1" Classes="DarkInput" Text="{Binding LedMaxCurrentMaInput, Mode=TwoWay}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11.5"/>
+              <Border Grid.Column="2" Margin="5,0,0,0" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="6,4" VerticalAlignment="Center">
+                <TextBlock Text="mA" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+              </Border>
+            </Grid>
+
+            <!-- LCD Backlight -->
+            <Grid ColumnDefinitions="106,*" IsVisible="{Binding ShowLcdOptions}">
+              <TextBlock Grid.Column="0" Text="LCD Backlight" VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <ComboBox Grid.Column="1" ItemsSource="{Binding LcdColorOptions}" SelectedItem="{Binding SelectedLcdColor, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+            </Grid>
+
+            <!-- NPN Beta -->
+            <Grid ColumnDefinitions="106,*,Auto" IsVisible="{Binding ShowBeta}">
+              <TextBlock Grid.Column="0" Text="Gain (Beta hFE)" VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <TextBox Grid.Column="1" Classes="DarkInput" Text="{Binding TransistorBetaInput, Mode=TwoWay}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11.5"/>
+              <Border Grid.Column="2" Margin="5,0,0,0" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="7,4" VerticalAlignment="Center">
+                <TextBlock Text="β" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+              </Border>
+            </Grid>
+
+            <!-- Potentiometer -->
+            <StackPanel IsVisible="{Binding ShowPotentiometer}" Spacing="3">
+              <TextBlock Text="{Binding PotPosition, StringFormat='Wiper Position: {0:P0}'}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <Slider Minimum="0" Maximum="1" Value="{Binding PotPosition, Mode=TwoWay}"/>
+            </StackPanel>
+
+            <!-- Switch -->
+            <CheckBox IsVisible="{Binding ShowSwitch}" IsChecked="{Binding IsSwitchClosed, Mode=TwoWay}" Content="Closed / Active Contact"/>
+
+            <!-- Arduino MCU -->
+            <StackPanel IsVisible="{Binding ShowArduino}" Spacing="6">
+              <TextBlock Text="External Firmware Image (.hex / .elf)" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="5">
+                <TextBox Grid.Column="0" Classes="DarkInput" Text="{Binding FirmwarePath}" IsReadOnly="True" FontSize="10.5" PlaceholderText="Using internal sketch compilation..."/>
+                <Button Grid.Column="1" Classes="ToolbarBtn" Content="Browse" Command="{Binding BrowseFirmwareCommand}" Padding="9,5"/>
+              </Grid>
+              <Button Classes="HudBtn" Command="{Binding SwitchToFirmwareTabCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Path Data="{StaticResource IconCode}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.5"/>
+                  <TextBlock Text="Open Virtual Firmware IDE" FontSize="11.5"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+
+            <Button Classes="AccentBtn"
+                    Command="{Binding ApplyInspectorPropertiesCommand}"
+                    Content="Apply Component Parameters"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="0,3,0,0"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- ==================== EMPTY STATE: CIRCUIT TELEMETRY SUMMARY ==================== -->
+      <StackPanel IsVisible="{Binding !HasSelection}" Spacing="10">
+        <Border Classes="InspectorCard">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="9">
+              <Border Grid.Column="0" Width="34" Height="34" CornerRadius="8" Background="{StaticResource AccentCyanTintBrush}" BorderBrush="{StaticResource AccentCyanSoftBrush}" BorderThickness="1" VerticalAlignment="Top">
+                <Path Data="{StaticResource IconInspector}" Width="16" Height="16" Stretch="Uniform" Stroke="{StaticResource AccentCyanBrush}" StrokeThickness="1.6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                <TextBlock Text="No Component Selected" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                <TextBlock Text="Click any part on the schematic canvas to inspect live voltage, current, and parameters." FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+              <Border Grid.Column="0" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="7" Padding="8,7">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="PARTS" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" LetterSpacing="0.8"/>
+                  <TextBlock Text="{Binding PartsCount}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="1" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="7" Padding="8,7">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="WIRES" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" LetterSpacing="0.8"/>
+                  <TextBlock Text="{Binding WiresCount}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}"/>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="2" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="7" Padding="8,7">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="NETS" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" LetterSpacing="0.8"/>
+                  <TextBlock Text="{Binding NetsCount}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource StatusNominalBrush}"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <Border Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="8,6">
+              <StackPanel Spacing="2">
+                <TextBlock Text="GROUND REFERENCE" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" LetterSpacing="0.8"/>
+                <TextBlock Text="{Binding GroundStatusText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="InspectorCard">
+          <StackPanel Spacing="7">
+            <TextBlock Classes="MicroHeader" Text="QUICK ACTIONS"/>
+            <Button Classes="AiQuickBtn" Command="{Binding AskAiAboutSelectedCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+              <StackPanel Orientation="Horizontal" Spacing="7">
+                <Path Data="{StaticResource IconAiSparkle}" Width="13" Height="13" Stretch="Uniform" Stroke="{StaticResource AccentCyanBrush}" StrokeThickness="1.5"/>
+                <TextBlock Text="Analyze Active Circuit with EmbedSense AI" FontSize="11.5"/>
+              </StackPanel>
+            </Button>
+            <Button Classes="ToolbarBtn" Command="{Binding LoadQuickDemoCommand}" CommandParameter="01_LED_Interactive_And_Burnout" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Content="Load Demo: Interactive LED &amp; Burnout Lab"/>
+            <Button Classes="ToolbarBtn" Command="{Binding LoadQuickDemoCommand}" CommandParameter="02_Arduino_Uno_Blink" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Content="Load Demo: Arduino Uno Blink (ATmega328P)"/>
+            <Button Classes="ToolbarBtn" Command="{Binding LoadQuickDemoCommand}" CommandParameter="03_Arduino_Servo_LCD_Scope" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Content="Load Demo: Servo + HD44780 LCD + Scope"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

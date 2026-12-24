@@ -1,0 +1,196 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ElectroFlow.App.ViewModels"
+             x:Class="ElectroFlow.App.Controls.WorkspaceSidebar"
+             x:DataType="vm:MainWindowViewModel"
+             Background="{StaticResource SurfacePrimaryBrush}">
+
+  <Border Background="{StaticResource SurfacePrimaryBrush}"
+          BorderBrush="{StaticResource BorderSubtleBrush}"
+          BorderThickness="0,0,1,0">
+    <Grid RowDefinitions="Auto,*">
+      <!-- ==================== DEMOS & RECENT CIRCUITS VIEW ==================== -->
+      <Grid Grid.Row="0" Grid.RowSpan="2" RowDefinitions="Auto,*" IsVisible="{Binding Layout.IsDemosRailActive}">
+        <Border Grid.Row="0" Padding="11,9" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Classes="MicroHeader" Text="DEMOS &amp; RECENT" VerticalAlignment="Center"/>
+            <Button Grid.Column="1" Classes="ToolbarBtn" Command="{Binding NewCircuitCommand}" Content="New" Padding="7,3" FontSize="10.5"/>
+          </Grid>
+        </Border>
+        <ScrollViewer Grid.Row="1" Padding="10">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="MicroHeader" Text="BUNDLED REFERENCE CIRCUITS"/>
+            <ItemsControl ItemsSource="{Binding DemoNames}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <Border Classes="SpecTileCard" Cursor="Hand">
+                    <Button Background="Transparent" BorderThickness="0" Padding="2" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left" Tag="{Binding}" Click="OnLoadDemoClicked">
+                      <StackPanel Spacing="2">
+                        <TextBlock Text="{Binding}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="Click to open interactive circuit + firmware" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}"/>
+                      </StackPanel>
+                    </Button>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Classes="MicroHeader" Text="RECENT SCHEMATICS (.EFLOW)" Margin="0,6,0,0"/>
+            <TextBlock IsVisible="{Binding !Layout.RecentFiles.Count}"
+                       Text="No recent schematics opened in this session yet."
+                       FontSize="11" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
+            <ItemsControl ItemsSource="{Binding Layout.RecentFiles}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <Border Classes="SpecTileCard" Cursor="Hand">
+                    <Button Background="Transparent" BorderThickness="0" Padding="2" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left" Tag="{Binding}" Click="OnLoadRecentClicked">
+                      <TextBlock Text="{Binding}" FontSize="10.5" FontFamily="{StaticResource TelemetryMonoFont}"
+                                 Foreground="{StaticResource AccentCyanSoftBrush}" TextTrimming="CharacterEllipsis"/>
+                    </Button>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+
+      <!-- ==================== HARDWARE SPEC-TILE LIBRARY VIEW ==================== -->
+      <Grid Grid.Row="0" Grid.RowSpan="2" RowDefinitions="Auto,Auto,Auto,*" IsVisible="{Binding !Layout.IsDemosRailActive}">
+        <Border Grid.Row="0" Padding="11,9" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <Path Data="{StaticResource IconComponents}" Width="12" Height="12" Stretch="Uniform"
+                    Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.5"/>
+              <TextBlock Classes="MicroHeader" Text="HARDWARE LIBRARY" VerticalAlignment="Center"
+                         IsVisible="{Binding !Layout.IsUserLibRailActive}"/>
+              <TextBlock Classes="MicroHeader" Text="USER CUSTOM LIBRARY" VerticalAlignment="Center"
+                         IsVisible="{Binding Layout.IsUserLibRailActive}"/>
+            </StackPanel>
+            <Button Grid.Column="1" Classes="ToolbarBtn" Command="{Binding OpenImportStudioCommand}" Padding="7,3" FontSize="10.5"
+                    ToolTip.Tip="Import Proteus .LIB, SPICE, KiCad, or 3D CAD models">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Path Data="{StaticResource IconPlus}" Width="10" Height="10" Stretch="Uniform" Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.8"/>
+                <TextBlock Text="Import / New" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </Grid>
+        </Border>
+
+        <TextBox x:Name="LibrarySearchBox"
+                 Grid.Row="1"
+                 Classes="DarkInput"
+                 Margin="8,8,8,5"
+                 PlaceholderText="Filter parts (ATmega, LED, 220 Ω)..."
+                 Text="{Binding SearchQuery}"/>
+
+        <!-- Quick Filter Chips -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="5" Margin="8,0,8,6">
+          <RadioButton Classes="FilterChip" GroupName="LibBucket" IsChecked="{Binding Layout.IsAllFilter}" Content="All"/>
+          <RadioButton Classes="FilterChip" GroupName="LibBucket" IsChecked="{Binding Layout.IsMcuFilter}" Content="MCU"/>
+          <RadioButton Classes="FilterChip" GroupName="LibBucket" IsChecked="{Binding Layout.IsAnalogFilter}" Content="Analog"/>
+          <RadioButton Classes="FilterChip" GroupName="LibBucket" IsChecked="{Binding Layout.IsIoFilter}" Content="I/O"/>
+        </StackPanel>
+
+        <!-- Empty Custom Library Prompt -->
+        <Border Grid.Row="3" Margin="10" Padding="12" CornerRadius="8"
+                Background="{StaticResource SurfaceElevatedBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1"
+                VerticalAlignment="Top"
+                IsVisible="{Binding !PaletteGroups.Count}">
+          <StackPanel Spacing="8">
+            <TextBlock Text="No Matching Parts" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+            <TextBlock Text="Adjust your filter or import a Proteus .LIB / SPICE .SUB / 3D CAD part using Import Studio."
+                       FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+            <Button Classes="AccentBtn" Command="{Binding OpenImportStudioCommand}" Content="Open Import Studio" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+          </StackPanel>
+        </Border>
+
+        <!-- Hardware Spec-Tile Cards -->
+        <ScrollViewer Grid.Row="3" Padding="8,0,8,8" IsVisible="{Binding PaletteGroups.Count}">
+          <ItemsControl ItemsSource="{Binding PaletteGroups}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ComponentPaletteGroup">
+                <StackPanel Margin="0,4,0,8">
+                  <TextBlock Text="{Binding Category}"
+                             FontSize="10.5"
+                             FontWeight="SemiBold"
+                             LetterSpacing="1"
+                             Foreground="{StaticResource AccentCyanSoftBrush}"
+                             Margin="2,2,2,4"/>
+                  <ItemsControl ItemsSource="{Binding Items}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:ComponentPaletteItem">
+                        <Border Classes="SpecTileCard"
+                                Cursor="Hand"
+                                PointerPressed="OnSpecCardPointerPressed">
+                          <Grid ColumnDefinitions="50,*,Auto" ColumnSpacing="8">
+                            <!-- Recessed SVG Box -->
+                            <Border Grid.Column="0"
+                                    Background="{StaticResource SurfaceRecessedBrush}"
+                                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="4"
+                                    Height="40">
+                              <Image Source="{Binding Thumbnail}" Stretch="Uniform"/>
+                            </Border>
+
+                            <!-- Component Title & Spec Metadata -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                              <TextBlock Text="{Binding DisplayName}"
+                                         FontSize="12"
+                                         FontWeight="SemiBold"
+                                         Foreground="{StaticResource TextPrimaryBrush}"
+                                         TextTrimming="CharacterEllipsis"/>
+                              <TextBlock Text="{Binding SpecLine}" ToolTip.Tip="{Binding SpecLine}"
+                                         FontSize="10"
+                                         Foreground="{StaticResource TextSecondaryBrush}"
+                                         TextTrimming="CharacterEllipsis"/>
+                              <StackPanel Orientation="Horizontal" Spacing="4">
+                                <Border Background="{StaticResource ShellBaseBrush}"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        Padding="4,1">
+                                  <TextBlock Text="{Binding PinCountBadge}" FontSize="9" FontFamily="{StaticResource TelemetryMonoFont}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                </Border>
+                                <Border IsVisible="{Binding IsCustomPart}"
+                                        Background="{StaticResource AccentGoldTintBrush}"
+                                        BorderBrush="{StaticResource AccentGoldBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        Padding="4,1">
+                                  <TextBlock Text="CUSTOM" FontSize="8.5" FontWeight="Bold" Foreground="{StaticResource AccentGoldBrush}"/>
+                                </Border>
+                              </StackPanel>
+                            </StackPanel>
+
+                            <!-- Quick 3D Peek Button -->
+                            <Button Grid.Column="2"
+                                    Classes="HudBtn"
+                                    IsVisible="{Binding Has3DModel}"
+                                    Tag="{Binding TypeId}"
+                                    Click="OnPeek3DClicked"
+                                    Padding="5,4"
+                                    VerticalAlignment="Center"
+                                    ToolTip.Tip="Inspect 3D hardware package">
+                              <Path Data="{StaticResource IconCube}" Width="12" Height="12" Stretch="Uniform"
+                                    Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.5"/>
+                            </Button>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+  </Border>
+</UserControl>

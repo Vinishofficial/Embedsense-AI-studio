@@ -1,0 +1,14 @@
+{
+  "typeId": "ground",
+  "displayName": "Ground (GND)",
+  "category": "Sources",
+  "designatorPrefix": "GND",
+  "width": 40,
+  "height": 40,
+  "originX": 20,
+  "originY": 20,
+  "pins": [
+    { "name": "GND", "label": "GND", "localX": 20, "localY": 0, "kind": "ground" }
+  ],
+  "defaultProperties": {}
+}

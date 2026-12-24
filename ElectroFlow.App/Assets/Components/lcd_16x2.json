@@ -1,0 +1,31 @@
+{
+  "typeId": "lcd_16x2",
+  "displayName": "16x2 Character LCD",
+  "category": "Displays",
+  "designatorPrefix": "LCD",
+  "width": 340,
+  "height": 140,
+  "originX": 170,
+  "originY": 70,
+  "pins": [
+    { "name": "VSS", "label": "VSS", "localX": 20, "localY": 0, "kind": "ground" },
+    { "name": "VDD", "label": "VDD", "localX": 40, "localY": 0, "kind": "power" },
+    { "name": "V0", "label": "V0", "localX": 60, "localY": 0, "kind": "passive" },
+    { "name": "RS", "label": "RS", "localX": 80, "localY": 0, "kind": "digitalIO" },
+    { "name": "RW", "label": "RW", "localX": 100, "localY": 0, "kind": "digitalIO" },
+    { "name": "E", "label": "E", "localX": 120, "localY": 0, "kind": "digitalIO" },
+    { "name": "D0", "label": "D0", "localX": 140, "localY": 0, "kind": "digitalIO" },
+    { "name": "D1", "label": "D1", "localX": 160, "localY": 0, "kind": "digitalIO" },
+    { "name": "D2", "label": "D2", "localX": 180, "localY": 0, "kind": "digitalIO" },
+    { "name": "D3", "label": "D3", "localX": 200, "localY": 0, "kind": "digitalIO" },
+    { "name": "D4", "label": "D4", "localX": 220, "localY": 0, "kind": "digitalIO" },
+    { "name": "D5", "label": "D5", "localX": 240, "localY": 0, "kind": "digitalIO" },
+    { "name": "D6", "label": "D6", "localX": 260, "localY": 0, "kind": "digitalIO" },
+    { "name": "D7", "label": "D7", "localX": 280, "localY": 0, "kind": "digitalIO" },
+    { "name": "A", "label": "A", "localX": 300, "localY": 0, "kind": "power" },
+    { "name": "K", "label": "K", "localX": 320, "localY": 0, "kind": "ground" }
+  ],
+  "defaultProperties": {
+    "color": "Green"
+  }
+}

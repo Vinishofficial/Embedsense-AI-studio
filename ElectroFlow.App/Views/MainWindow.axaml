@@ -1,0 +1,356 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ElectroFlow.App.ViewModels"
+        xmlns:controls="using:ElectroFlow.App.Controls"
+        xmlns:ai="using:ElectroFlow.App.Views.Controls"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
+        x:Class="ElectroFlow.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="EmbedSense AI Studio"
+        Width="1360" Height="820"
+        MinWidth="1000" MinHeight="640"
+        CanResize="True"
+        WindowDecorations="Full"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="38"
+        chrome:WindowDrawnDecorations.TitleBarDecorations="None"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource ShellBaseBrush}">
+
+  <Grid x:Name="RootFrame" RowDefinitions="38,44,Auto,*,26" Background="{StaticResource CanvasVoidBrush}">
+
+    <!-- ==================== ROW 0: PRECISION CUSTOM WINDOWS TITLE BAR (38PX) ==================== -->
+    <controls:TitleBar x:Name="AppTitleBar" Grid.Row="0"/>
+
+    <!-- ==================== ROW 1: STREAMLINED ENGINEERING COMMAND BAR (44PX) ==================== -->
+    <Border Grid.Row="1"
+            Background="{StaticResource SurfacePrimaryBrush}"
+            BorderBrush="{StaticResource BorderSubtleBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="10,0">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+
+        <!-- Left Cluster: Canvas Tools & History -->
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+          <ToggleButton Classes="ToolToggle" IsChecked="{Binding IsSelectTool}" Padding="9,5" ToolTip.Tip="Select &amp; Interact (Esc)">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Path Data="{StaticResource IconSelect}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="Select" FontSize="11.5" VerticalAlignment="Center"/>
+            </StackPanel>
+          </ToggleButton>
+
+          <ToggleButton Classes="ToolToggle" IsChecked="{Binding IsWireTool}" Padding="9,5" ToolTip.Tip="Orthogonal Wire Router (Tab switches elbow)">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Path Data="{StaticResource IconWire}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="Wire" FontSize="11.5" VerticalAlignment="Center"/>
+            </StackPanel>
+          </ToggleButton>
+
+          <ToggleButton Classes="ToolToggle" IsChecked="{Binding IsProbeTool}" Padding="9,5" ToolTip.Tip="Attach Virtual Oscilloscope Probe">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Path Data="{StaticResource IconProbe}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource AccentGoldBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="Probe" FontSize="11.5" VerticalAlignment="Center"/>
+            </StackPanel>
+          </ToggleButton>
+
+          <Border Width="1" Height="22" Background="{StaticResource BorderSubtleBrush}" Margin="4,0"/>
+
+          <Button Classes="ToolbarBtn" Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}" Padding="8,5" ToolTip.Tip="Undo (Ctrl+Z)">
+            <Path Data="{StaticResource IconUndo}" Width="13" Height="13" Stretch="Uniform" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.6" StrokeLineCap="Round"/>
+          </Button>
+          <Button Classes="ToolbarBtn" Command="{Binding RedoCommand}" IsEnabled="{Binding CanRedo}" Padding="8,5" ToolTip.Tip="Redo (Ctrl+Y)">
+            <Path Data="{StaticResource IconRedo}" Width="13" Height="13" Stretch="Uniform" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.6" StrokeLineCap="Round"/>
+          </Button>
+        </StackPanel>
+
+        <!-- Center Cluster: Project Files, Demos & Import Studio -->
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8,0">
+          <Button Classes="ToolbarBtn" Command="{Binding NewCircuitCommand}" Padding="9,5" ToolTip.Tip="New empty schematic">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Path Data="{StaticResource IconNew}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="New" FontSize="11.5"/>
+            </StackPanel>
+          </Button>
+
+          <Button Classes="ToolbarBtn" Command="{Binding OpenSchematicFileCommand}" Padding="9,5" ToolTip.Tip="Open .eflow circuit schematic">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Path Data="{StaticResource IconOpen}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="Open" FontSize="11.5"/>
+            </StackPanel>
+          </Button>
+
+          <Button Classes="ToolbarBtn" Command="{Binding SaveSchematicFileCommand}" Padding="9,5" ToolTip.Tip="Save .eflow circuit schematic">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Path Data="{StaticResource IconSave}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="Save" FontSize="11.5"/>
+            </StackPanel>
+          </Button>
+
+          <Border Width="1" Height="22" Background="{StaticResource BorderSubtleBrush}" Margin="3,0"/>
+
+          <ComboBox x:Name="DemoPicker"
+                    ItemsSource="{Binding DemoNames}"
+                    SelectedItem="{Binding SelectedDemo}"
+                    SelectionChanged="OnDemoSelected"
+                    MinWidth="215"
+                    FontSize="11.5"
+                    PlaceholderText="Load Bundled Demo..."
+                    ToolTip.Tip="Load reference circuit &amp; firmware demo"/>
+
+          <Button Classes="ToolbarBtn" Command="{Binding OpenImportStudioCommand}" Padding="9,5" ToolTip.Tip="Open Proteus/SPICE Import &amp; 3D Package Studio">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Path Data="{StaticResource IconCube}" Width="12.5" Height="12.5" Stretch="Uniform" Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="3D / Import Studio" FontSize="11.5"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <!-- Right Cluster: Panel Visibility, Preferences & EmbedSense AI CTA -->
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+          <ToggleButton Classes="ToolToggle" IsChecked="{Binding Layout.IsLeftSidebarExpanded, Mode=TwoWay}" Padding="7,5" ToolTip.Tip="Toggle Hardware Component Library">
+            <Path Data="{StaticResource IconPanelLeft}" Width="13" Height="13" Stretch="Uniform" Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.5"/>
+          </ToggleButton>
+          <ToggleButton Classes="ToolToggle" IsChecked="{Binding Layout.IsBottomConsoleExpanded, Mode=TwoWay}" Padding="7,5" ToolTip.Tip="Toggle Engineering Console">
+            <Path Data="{StaticResource IconPanelBottom}" Width="13" Height="13" Stretch="Uniform" Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.5"/>
+          </ToggleButton>
+          <ToggleButton Classes="ToolToggle" IsChecked="{Binding Layout.IsRightSidebarExpanded, Mode=TwoWay}" Padding="7,5" ToolTip.Tip="Toggle Right Contextual Workspace">
+            <Path Data="{StaticResource IconPanelRight}" Width="13" Height="13" Stretch="Uniform" Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.5"/>
+          </ToggleButton>
+
+          <ToggleButton Classes="ToolToggle" IsChecked="{Binding IsSettingsExpanded}" Padding="8,5" ToolTip.Tip="Workspace, Canvas &amp; Motion Settings">
+            <Path Data="{StaticResource IconSettings}" Width="13" Height="13" Stretch="Uniform" Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.5"/>
+          </ToggleButton>
+
+          <Button Classes="AiQuickBtn" Command="{Binding OpenAiCopilotCommand}" Padding="10,5" ToolTip.Tip="Launch EmbedSense AI Copilot">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Path Data="{StaticResource IconAiSparkle}" Width="12.5" Height="12.5" Stretch="Uniform" Stroke="{StaticResource AccentCyanBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="EmbedSense AI" FontSize="11.5"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- ==================== ROW 2: COLLAPSIBLE WORKSPACE & MOTION SETTINGS DRAWER ==================== -->
+    <Border Grid.Row="2"
+            IsVisible="{Binding IsSettingsExpanded}"
+            Background="{StaticResource SurfaceElevatedBrush}"
+            BorderBrush="{StaticResource BorderSubtleBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="14,9">
+      <Grid ColumnDefinitions="*,Auto">
+        <WrapPanel Grid.Column="0" Orientation="Horizontal">
+          <CheckBox IsChecked="{Binding ShowGrid}" Content="Canvas Dot Grid" FontSize="11.5" Margin="0,2,14,2"/>
+          <CheckBox IsChecked="{Binding SnapToGrid}" Content="10px Grid Snap" FontSize="11.5" Margin="0,2,14,2"/>
+          <CheckBox IsChecked="{Binding ShowVoltageColors}" Content="Voltage Wire Colors" FontSize="11.5" Margin="0,2,14,2"/>
+          <CheckBox IsChecked="{Binding ShowCurrentFlow}" Content="Current Animation" FontSize="11.5" Margin="0,2,14,2"/>
+          <CheckBox IsChecked="{Binding ShowGlowEffects}" Content="LED Bloom &amp; Burnout" FontSize="11.5" Margin="0,2,14,2"/>
+          <CheckBox IsChecked="{Binding ShowComponentTelemetry}" Content="Component Telemetry" FontSize="11.5" Margin="0,2,14,2"/>
+          <CheckBox IsChecked="{Binding ShowPinNamesOnHover}" Content="Hover Pin Callouts" FontSize="11.5" Margin="0,2,14,2"/>
+          <CheckBox IsChecked="{Binding ScopePhosphorGlow}" Content="Scope Phosphor Glow" FontSize="11.5" Margin="0,2,14,2"/>
+          <CheckBox IsChecked="{Binding Layout.ReduceMotion, Mode=TwoWay}" Content="Reduce UI Motion" FontSize="11.5" Margin="0,2,14,2" ToolTip.Tip="Disable UI transitions (syncs with Windows animation preference)"/>
+        </WrapPanel>
+
+        <Button Grid.Column="1" Classes="ToolbarBtn" Command="{Binding ResetSettingsCommand}" Content="Restore Defaults" VerticalAlignment="Center" Padding="10,5" FontSize="11"/>
+      </Grid>
+    </Border>
+
+    <!-- ==================== ROW 3: RESIZABLE WORKSPACE + BOTTOM ENGINEERING CONSOLE ==================== -->
+    <Grid x:Name="WorkspaceAreaGrid" Grid.Row="3">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" MinHeight="240"/>
+        <RowDefinition Height="4"/>
+        <RowDefinition Height="220" MinHeight="34" MaxHeight="440"/>
+      </Grid.RowDefinitions>
+
+      <!-- Upper 6-Column Engineering Studio -->
+      <Grid x:Name="MainColumnsGrid" Grid.Row="0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="46"/>
+          <ColumnDefinition Width="268" MinWidth="0" MaxWidth="360"/>
+          <ColumnDefinition Width="4"/>
+          <ColumnDefinition Width="*" MinWidth="420"/>
+          <ColumnDefinition Width="4"/>
+          <ColumnDefinition Width="376" MinWidth="0" MaxWidth="540"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Col 0: Left Activity Rail -->
+        <controls:ActivityRail Grid.Column="0"/>
+
+        <!-- Col 1: Hardware Spec-Tile Library / Demos -->
+        <controls:WorkspaceSidebar x:Name="LeftSidebar" Grid.Column="1"/>
+
+        <!-- Col 2: Left Resizer -->
+        <GridSplitter x:Name="LeftSplitter"
+                      Grid.Column="2"
+                      Background="{StaticResource BorderSubtleBrush}"
+                      ResizeDirection="Columns"/>
+
+        <!-- Col 3: Hero Center Schematic Drafting Canvas + Floating HUDs -->
+        <Grid Grid.Column="3" Background="{StaticResource CanvasVoidBrush}" ClipToBounds="True">
+          <controls:SchematicCanvasControl x:Name="SchematicCanvas"/>
+          <controls:CanvasHudOverlay/>
+
+          <!-- Floating Transient Toast Notification -->
+          <Border Classes="HudPill"
+                  IsVisible="{Binding IsToastVisible}"
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Bottom"
+                  Margin="16,0,16,74"
+                  Padding="11,7"
+                  BorderBrush="{StaticResource AccentCyanSoftBrush}">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Ellipse Width="7" Height="7" Fill="{StaticResource AccentCyanBrush}"/>
+              <TextBlock Text="{Binding ToastMessage}" FontSize="11" Foreground="{StaticResource TextPrimaryBrush}" MaxWidth="300" TextWrapping="Wrap"/>
+              <Button Classes="HudBtn" Command="{Binding DismissToastCommand}" Content="✕" Padding="5,1" FontSize="10"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <!-- Col 4: Right Resizer -->
+        <GridSplitter x:Name="RightSplitter"
+                      Grid.Column="4"
+                      Background="{StaticResource BorderSubtleBrush}"
+                      ResizeDirection="Columns"/>
+
+        <!-- Col 5: Right Contextual Workspace (Inspector | Firmware | EmbedSense AI) -->
+        <Border Grid.Column="5"
+                Background="{StaticResource SurfacePrimaryBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="1,0,0,0">
+          <Grid RowDefinitions="40,*">
+            <!-- Segmented Pill Mode Bar -->
+            <Border Grid.Row="0"
+                    Background="{StaticResource SurfaceElevatedBrush}"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="0,0,0,1"
+                    Padding="8,5">
+              <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4">
+                <RadioButton Grid.Column="0"
+                             Classes="PillTab"
+                             GroupName="RightContextualTabs"
+                             IsChecked="{Binding Layout.IsInspectorTabActive, Mode=TwoWay}">
+                  <StackPanel Orientation="Horizontal" Spacing="5">
+                    <Path Data="{StaticResource IconInspector}" Width="11.5" Height="11.5" Stretch="Uniform" Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.5"/>
+                    <TextBlock Text="Inspector" FontSize="11"/>
+                  </StackPanel>
+                </RadioButton>
+
+                <RadioButton Grid.Column="1"
+                             Classes="PillTab"
+                             GroupName="RightContextualTabs"
+                             IsChecked="{Binding Layout.IsFirmwareTabActive, Mode=TwoWay}">
+                  <StackPanel Orientation="Horizontal" Spacing="5">
+                    <Path Data="{StaticResource IconCode}" Width="11.5" Height="11.5" Stretch="Uniform" Stroke="{StaticResource AccentGoldBrush}" StrokeThickness="1.5"/>
+                    <TextBlock Text="Firmware" FontSize="11"/>
+                  </StackPanel>
+                </RadioButton>
+
+                <RadioButton Grid.Column="2"
+                             Classes="PillTab"
+                             GroupName="RightContextualTabs"
+                             IsChecked="{Binding Layout.IsAiTabActive, Mode=TwoWay}">
+                  <StackPanel Orientation="Horizontal" Spacing="5">
+                    <Ellipse Width="6.5" Height="6.5" Fill="{Binding AiAssistant.ConnectionBadgeBrush}"/>
+                    <TextBlock Text="EmbedSense AI" FontSize="11"/>
+                  </StackPanel>
+                </RadioButton>
+              </Grid>
+            </Border>
+
+            <!-- Active Tab Surface -->
+            <Panel Grid.Row="1">
+              <controls:InspectorPanel IsVisible="{Binding Layout.IsInspectorTabActive}"/>
+              <controls:FirmwarePanel IsVisible="{Binding Layout.IsFirmwareTabActive}"/>
+              <Border IsVisible="{Binding Layout.IsAiTabActive}">
+                <ai:AiAssistantPanel DataContext="{Binding AiAssistant}"/>
+              </Border>
+            </Panel>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <!-- Horizontal Splitter -->
+      <GridSplitter x:Name="BottomConsoleSplitter"
+                    Grid.Row="1"
+                    Height="4"
+                    Background="{StaticResource BorderSubtleBrush}"
+                    ResizeDirection="Rows"/>
+
+      <!-- Dockable Instrumentation Console Deck -->
+      <controls:EngineeringConsole x:Name="ConsoleDeck" Grid.Row="2"/>
+    </Grid>
+
+    <!-- ==================== ROW 4: PRECISION STATUS BAR (26PX) ==================== -->
+    <controls:StatusBar Grid.Row="4"/>
+
+    <!-- ==================== FLOATING GLASS COMMAND PALETTE (CTRL+K) ==================== -->
+    <Grid Grid.Row="0" Grid.RowSpan="5"
+          ZIndex="100"
+          IsVisible="{Binding IsCommandPaletteOpen}">
+      <Border Background="#CC040810" PointerPressed="OnCommandPaletteBackdropPressed"/>
+
+      <Border Classes="HudPill"
+              Background="{StaticResource SurfacePrimaryBrush}"
+              Width="600"
+              MaxHeight="450"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Top"
+              Margin="0,78,0,0"
+              Padding="12">
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="8">
+          <!-- Command Search Input -->
+          <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+            <Path Grid.Column="0" Data="{StaticResource IconSearch}" Width="15" Height="15" Stretch="Uniform"
+                  Stroke="{StaticResource AccentCyanBrush}" StrokeThickness="1.6" VerticalAlignment="Center"/>
+            <TextBox x:Name="CommandPaletteSearchBox"
+                     Grid.Column="1"
+                     Classes="DarkInput"
+                     Text="{Binding CommandPaletteQuery, Mode=TwoWay}"
+                     FontSize="13"
+                     Padding="10,7"
+                     PlaceholderText="Search commands, parts, demos, or ask EmbedSense AI..."
+                     KeyDown="OnCommandPaletteKeyDown"/>
+            <Button Grid.Column="2" Classes="HudBtn" Command="{Binding CloseCommandPaletteCommand}" Content="Esc" Padding="8,5" FontSize="11"/>
+          </Grid>
+
+          <!-- Results List -->
+          <ListBox x:Name="CommandPaletteListBox"
+                   Grid.Row="1"
+                   ItemsSource="{Binding FilteredCommandPaletteItems}"
+                   SelectedItem="{Binding SelectedCommandPaletteItem, Mode=TwoWay}"
+                   Background="{StaticResource SurfaceRecessedBrush}"
+                   BorderBrush="{StaticResource BorderSubtleBrush}"
+                   BorderThickness="1"
+                   CornerRadius="8"
+                   DoubleTapped="OnCommandPaletteDoubleTapped">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:CommandPaletteItemVm">
+                <Grid ColumnDefinitions="115,*,Auto" ColumnSpacing="8" Margin="4,3">
+                  <Border Grid.Column="0"
+                          Background="{StaticResource SurfaceElevatedBrush}"
+                          BorderBrush="{StaticResource BorderSubtleBrush}"
+                          BorderThickness="1"
+                          CornerRadius="4"
+                          Padding="6,2"
+                          HorizontalAlignment="Left"
+                          VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Category}" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource AccentCyanSoftBrush}" TextTrimming="CharacterEllipsis"/>
+                  </Border>
+                  <TextBlock Grid.Column="1" Text="{Binding Title}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="2" Text="{Binding Shortcut}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+
+          <!-- Footer Key Hints -->
+          <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Text="EmbedSense AI Studio Command Palette" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="Enter Execute  ·  ↑↓ Navigate  ·  Esc Dismiss" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

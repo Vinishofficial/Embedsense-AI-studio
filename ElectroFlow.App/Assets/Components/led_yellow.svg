@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60" width="80" height="60">
+  <defs>
+    <radialGradient id="ledYellowDome" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.96"/>
+      <stop offset="45%" stop-color="#EAB308" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#713F12" stop-opacity="0.96"/>
+    </radialGradient>
+  </defs>
+  <line x1="0" y1="30" x2="22" y2="30" stroke="#CBD5E1" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="58" y1="30" x2="80" y2="30" stroke="#CBD5E1" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="17" y="27" width="4" height="6" rx="1" fill="#94A3B8"/>
+  <rect x="57" y="27" width="4" height="6" rx="1" fill="#94A3B8"/>
+  <text x="10" y="20" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#FDE047" text-anchor="middle">+</text>
+  <text x="70" y="20" font-family="Consolas, monospace" font-size="10" font-weight="bold" fill="#94A3B8" text-anchor="middle">-</text>
+  <path d="M 55 13 A 20 20 0 1 0 55 47 Z" fill="#854D0E" stroke="#FACC15" stroke-width="1.4"/>
+  <circle cx="39" cy="30" r="15.5" fill="url(#ledYellowDome)" stroke="#EAB308" stroke-width="1"/>
+  <polygon points="30,27 38,24 38,36 30,33" fill="#CBD5E1" fill-opacity="0.78"/>
+  <polygon points="41,23 50,21 50,39 41,37" fill="#E2E8F0" fill-opacity="0.86"/>
+  <ellipse cx="33" cy="21.5" rx="4.8" ry="2.6" fill="#FFFFFF" fill-opacity="0.52"/>
+</svg>

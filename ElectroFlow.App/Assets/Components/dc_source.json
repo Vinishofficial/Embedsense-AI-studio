@@ -1,0 +1,17 @@
+{
+  "typeId": "dc_source",
+  "displayName": "5V DC Source",
+  "category": "Sources",
+  "designatorPrefix": "V",
+  "width": 80,
+  "height": 80,
+  "originX": 40,
+  "originY": 40,
+  "pins": [
+    { "name": "POS", "label": "+", "localX": 40, "localY": 0, "kind": "power" },
+    { "name": "NEG", "label": "-", "localX": 40, "localY": 80, "kind": "ground" }
+  ],
+  "defaultProperties": {
+    "voltageVolts": "5"
+  }
+}

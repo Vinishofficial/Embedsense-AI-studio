@@ -1,0 +1,43 @@
+{
+  "typeId": "arduino_uno",
+  "displayName": "Arduino Uno R3",
+  "category": "Microcontrollers",
+  "designatorPrefix": "U",
+  "width": 380,
+  "height": 240,
+  "originX": 190,
+  "originY": 120,
+  "pins": [
+    { "name": "AREF", "label": "AREF", "localX": 40, "localY": 20, "kind": "passive" },
+    { "name": "GND_TOP", "label": "GND", "localX": 60, "localY": 20, "kind": "ground" },
+    { "name": "D13", "label": "13", "localX": 80, "localY": 20, "kind": "digitalIO", "arduinoPinNumber": 13 },
+    { "name": "D12", "label": "12", "localX": 100, "localY": 20, "kind": "digitalIO", "arduinoPinNumber": 12 },
+    { "name": "D11", "label": "~11", "localX": 120, "localY": 20, "kind": "pwmOut", "arduinoPinNumber": 11 },
+    { "name": "D10", "label": "~10", "localX": 140, "localY": 20, "kind": "pwmOut", "arduinoPinNumber": 10 },
+    { "name": "D9", "label": "~9", "localX": 160, "localY": 20, "kind": "pwmOut", "arduinoPinNumber": 9 },
+    { "name": "D8", "label": "8", "localX": 180, "localY": 20, "kind": "digitalIO", "arduinoPinNumber": 8 },
+    { "name": "D7", "label": "7", "localX": 200, "localY": 20, "kind": "digitalIO", "arduinoPinNumber": 7 },
+    { "name": "D6", "label": "~6", "localX": 220, "localY": 20, "kind": "pwmOut", "arduinoPinNumber": 6 },
+    { "name": "D5", "label": "~5", "localX": 240, "localY": 20, "kind": "pwmOut", "arduinoPinNumber": 5 },
+    { "name": "D4", "label": "4", "localX": 260, "localY": 20, "kind": "digitalIO", "arduinoPinNumber": 4 },
+    { "name": "D3", "label": "~3", "localX": 280, "localY": 20, "kind": "pwmOut", "arduinoPinNumber": 3 },
+    { "name": "D2", "label": "2", "localX": 300, "localY": 20, "kind": "digitalIO", "arduinoPinNumber": 2 },
+    { "name": "D1", "label": "TX1", "localX": 320, "localY": 20, "kind": "digitalIO", "arduinoPinNumber": 1 },
+    { "name": "D0", "label": "RX0", "localX": 340, "localY": 20, "kind": "digitalIO", "arduinoPinNumber": 0 },
+    { "name": "RESET", "label": "RST", "localX": 80, "localY": 220, "kind": "passive" },
+    { "name": "3V3", "label": "3.3V", "localX": 100, "localY": 220, "kind": "power" },
+    { "name": "5V", "label": "5V", "localX": 120, "localY": 220, "kind": "power" },
+    { "name": "GND_1", "label": "GND", "localX": 140, "localY": 220, "kind": "ground" },
+    { "name": "GND_2", "label": "GND", "localX": 160, "localY": 220, "kind": "ground" },
+    { "name": "VIN", "label": "VIN", "localX": 180, "localY": 220, "kind": "power" },
+    { "name": "A0", "label": "A0", "localX": 240, "localY": 220, "kind": "analogIn", "arduinoPinNumber": 14 },
+    { "name": "A1", "label": "A1", "localX": 260, "localY": 220, "kind": "analogIn", "arduinoPinNumber": 15 },
+    { "name": "A2", "label": "A2", "localX": 280, "localY": 220, "kind": "analogIn", "arduinoPinNumber": 16 },
+    { "name": "A3", "label": "A3", "localX": 300, "localY": 220, "kind": "analogIn", "arduinoPinNumber": 17 },
+    { "name": "A4", "label": "A4", "localX": 320, "localY": 220, "kind": "analogIn", "arduinoPinNumber": 18 },
+    { "name": "A5", "label": "A5", "localX": 340, "localY": 220, "kind": "analogIn", "arduinoPinNumber": 19 }
+  ],
+  "defaultProperties": {
+    "firmwarePath": ""
+  }
+}

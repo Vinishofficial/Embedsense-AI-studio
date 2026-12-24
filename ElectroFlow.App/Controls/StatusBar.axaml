@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ElectroFlow.App.ViewModels"
+             x:Class="ElectroFlow.App.Controls.StatusBar"
+             x:DataType="vm:MainWindowViewModel"
+             Height="26"
+             Background="{StaticResource ShellBaseBrush}">
+
+  <Border BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="10,0">
+    <Grid ColumnDefinitions="Auto,*,Auto">
+      <!-- Left Telemetry Strip -->
+      <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+        <TextBlock Text="{Binding CursorCoordsText}"
+                   FontFamily="{StaticResource TelemetryMonoFont}"
+                   FontSize="10.5"
+                   Foreground="{StaticResource TextSecondaryBrush}"/>
+
+        <Border Width="1" Height="12" Background="{StaticResource BorderSubtleBrush}"/>
+
+        <Button Command="{Binding ToggleSnapToGridCommand}"
+                Background="Transparent"
+                BorderThickness="0"
+                Padding="4,1"
+                Cursor="Hand"
+                ToolTip.Tip="Click to toggle 10px orthogonal grid snapping">
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <TextBlock Text="GRID 10px" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}"/>
+            <TextBlock Text="SNAP ON" IsVisible="{Binding SnapToGrid}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource AccentCyanSoftBrush}"/>
+            <TextBlock Text="FREE" IsVisible="{Binding !SnapToGrid}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10.5" Foreground="{StaticResource AccentGoldBrush}"/>
+          </StackPanel>
+        </Button>
+
+        <Border Width="1" Height="12" Background="{StaticResource BorderSubtleBrush}"/>
+
+        <TextBlock Text="{Binding CircuitCountsText}"
+                   FontFamily="{StaticResource TelemetryMonoFont}"
+                   FontSize="10.5"
+                   Foreground="{StaticResource TextSecondaryBrush}"/>
+
+        <Border Width="1" Height="12" Background="{StaticResource BorderSubtleBrush}"/>
+
+        <TextBlock Text="{Binding ActiveMcuTargetText}"
+                   FontFamily="{StaticResource TelemetryMonoFont}"
+                   FontSize="10.5"
+                   Foreground="{StaticResource AccentCyanSoftBrush}"/>
+      </StackPanel>
+
+      <!-- Center Live Status Message -->
+      <TextBlock Grid.Column="1"
+                 Text="{Binding StatusText}"
+                 FontSize="10.5"
+                 Foreground="{StaticResource TextMutedBrush}"
+                 VerticalAlignment="Center"
+                 TextTrimming="CharacterEllipsis"
+                 Margin="14,0"/>
+
+      <!-- Right Simulation Timing & Diagnostics Trigger -->
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <TextBlock Text="100 µs Co-Sim"
+                   FontFamily="{StaticResource TelemetryMonoFont}"
+                   FontSize="10"
+                   Foreground="{StaticResource TextMutedBrush}"
+                   VerticalAlignment="Center"/>
+
+        <Button Command="{Binding OpenDiagnosticsConsoleCommand}"
+                Background="Transparent"
+                BorderThickness="0"
+                Padding="5,1"
+                Cursor="Hand"
+                ToolTip.Tip="Open Simulation Diagnostics Table">
+          <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+            <Ellipse Width="7" Height="7" Fill="{Binding SimBeaconBrush}"/>
+            <TextBlock Text="{Binding SimTimeText}"
+                       FontFamily="{StaticResource TelemetryMonoFont}"
+                       FontSize="10.5"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource TextPrimaryBrush}"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Brand\embedsense_logo.ico</ApplicationIcon>
+    <Product>EmbedSense AI Studio</Product>
+    <AssemblyTitle>EmbedSense AI Studio</AssemblyTitle>
+    <Title>EmbedSense AI Studio</Title>
+    <Description>EmbedSense AI Studio — Electronic Circuit &amp; Arduino Co-Simulator</Description>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ElectroFlow.Core\ElectroFlow.Core.csproj" />
+    <ProjectReference Include="..\ElectroFlow.SimEngine\ElectroFlow.SimEngine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Skia" Version="12.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="PdfPig" Version="0.1.10" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="Svg.Skia" Version="5.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <Target Name="CopyNativeBridgeToAppOutput" AfterTargets="Build">
+    <PropertyGroup>
+      <_NativeDll>..\ElectroFlow.NativeBridge\bin\$(Configuration)\x64\ElectroFlow.NativeBridge.dll</_NativeDll>
+    </PropertyGroup>
+    <Copy SourceFiles="$(_NativeDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" Condition="Exists('$(_NativeDll)')" />
+  </Target>
+
+  <Target Name="IncludeNativeBridgeInPublish" AfterTargets="ComputeFilesToPublish" BeforeTargets="_ComputeFilesToBundle">
+    <PropertyGroup>
+      <_PublishNativeDll>$(MSBuildProjectDirectory)\..\ElectroFlow.NativeBridge\bin\$(Configuration)\x64\ElectroFlow.NativeBridge.dll</_PublishNativeDll>
+    </PropertyGroup>
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+    <ItemGroup Condition="Exists('$(_PublishNativeDll)')">
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.RelativePath)' == 'ElectroFlow.NativeBridge.dll'" />
+      <ResolvedFileToPublish Include="$(_PublishNativeDll)">
+        <RelativePath>ElectroFlow.NativeBridge.dll</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <ExcludeFromSingleFile>false</ExcludeFromSingleFile>
+        <AssetType>native</AssetType>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

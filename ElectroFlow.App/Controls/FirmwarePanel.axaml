@@ -1,0 +1,185 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ElectroFlow.App.ViewModels"
+             x:Class="ElectroFlow.App.Controls.FirmwarePanel"
+             x:DataType="vm:MainWindowViewModel"
+             Background="{StaticResource SurfacePrimaryBrush}">
+
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="10,10,10,10" RowSpacing="8">
+
+    <!-- ==================== VIRTUAL MCU STUDIO HEADER ==================== -->
+    <Border Grid.Row="0" Classes="InspectorCard" Padding="10,9">
+      <StackPanel Spacing="8">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+          <StackPanel Grid.Column="0" Spacing="2">
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <Path Data="{StaticResource IconBrandChipFrame}" Width="14" Height="14" Stretch="Uniform"
+                    Stroke="{StaticResource AccentCyanBrush}" StrokeThickness="1.5"/>
+              <TextBlock Text="Virtual Arduino Uno R3 · ATmega328P"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource TextPrimaryBrush}"
+                         VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Text="16 MHz AVR Core ·" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Text="{Binding FirmwareCompilerBackendText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+            </StackPanel>
+          </StackPanel>
+
+          <Border Grid.Column="1"
+                  Background="{StaticResource SurfaceRecessedBrush}"
+                  BorderBrush="{StaticResource BorderSubtleBrush}"
+                  BorderThickness="1"
+                  CornerRadius="12"
+                  Padding="8,3"
+                  VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+              <Ellipse Width="7" Height="7" Fill="{Binding FirmwareBuildStatusBrush}"/>
+              <TextBlock Text="{Binding FirmwareBuildStatusBadge}"
+                         FontFamily="{StaticResource TelemetryMonoFont}"
+                         FontSize="10"
+                         FontWeight="Bold"
+                         Foreground="{StaticResource TextPrimaryBrush}"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="5">
+          <Button Grid.Column="0"
+                  Classes="AccentBtn"
+                  Command="{Binding CompileAndUploadCommand}"
+                  IsEnabled="{Binding !IsCompilingFirmware}"
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <Path Data="{StaticResource IconUpload}" Width="13" Height="13" Stretch="Uniform"
+                    Stroke="#FFFFFF" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round"/>
+              <TextBlock Text="Compile &amp; Load into Virtual Arduino" FontSize="11.5" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="1" Classes="ToolbarBtn" Command="{Binding ToggleFirmwareFindCommand}" Padding="8,5" ToolTip.Tip="Find in sketch (Ctrl+F)">
+            <Path Data="{StaticResource IconSearch}" Width="13" Height="13" Stretch="Uniform" Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.5"/>
+          </Button>
+          <Button Grid.Column="2" Classes="ToolbarBtn" Command="{Binding BrowseFirmwareCommand}" IsVisible="{Binding ShowArduino}" Padding="8,5" ToolTip.Tip="Load external .hex or .elf firmware">
+            <TextBlock Text=".HEX" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10.5"/>
+          </Button>
+        </Grid>
+
+        <ProgressBar IsIndeterminate="True"
+                     IsVisible="{Binding IsCompilingFirmware}"
+                     Height="3"
+                     Foreground="{StaticResource AccentCyanBrush}"
+                     Background="{StaticResource SurfaceRecessedBrush}"/>
+      </StackPanel>
+    </Border>
+
+    <!-- ==================== COLLAPSIBLE CTRL+F FIND BAR ==================== -->
+    <Border Grid.Row="1"
+            IsVisible="{Binding IsFirmwareFindVisible}"
+            Background="{StaticResource SurfaceElevatedBrush}"
+            BorderBrush="{StaticResource BorderSpecularBrush}"
+            BorderThickness="1"
+            CornerRadius="7"
+            Padding="8,5">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+        <TextBox x:Name="FirmwareFindBox"
+                 Grid.Column="0"
+                 Classes="DarkInput"
+                 PlaceholderText="Find in Arduino sketch..."
+                 Text="{Binding FirmwareFindQuery, Mode=TwoWay}"
+                 FontSize="11.5"
+                 Padding="7,4"/>
+        <TextBlock Grid.Column="1"
+                   Text="{Binding FirmwareFindMatchText}"
+                   FontFamily="{StaticResource TelemetryMonoFont}"
+                   FontSize="10.5"
+                   Foreground="{StaticResource AccentCyanSoftBrush}"
+                   VerticalAlignment="Center"/>
+        <Button Grid.Column="2" Classes="HudBtn" Command="{Binding ToggleFirmwareFindCommand}" Content="Close" Padding="7,3" FontSize="10.5"/>
+      </Grid>
+    </Border>
+
+    <!-- ==================== LINE-NUMBERED MONOSPACE FIRMWARE EDITOR ==================== -->
+    <Border Grid.Row="2"
+            Background="{StaticResource SurfaceRecessedBrush}"
+            BorderBrush="{StaticResource BorderSubtleBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            ClipToBounds="True">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Grid ColumnDefinitions="42,*">
+          <Border Grid.Column="0"
+                  Background="#050911"
+                  BorderBrush="{StaticResource BorderSubtleBrush}"
+                  BorderThickness="0,0,1,0">
+            <TextBlock Text="{Binding FirmwareLineNumbersText}"
+                       FontFamily="{StaticResource TelemetryMonoFont}"
+                       FontSize="12"
+                       LineHeight="18"
+                       Foreground="{StaticResource TextMutedBrush}"
+                       TextAlignment="Right"
+                       Padding="6,9,8,9"/>
+          </Border>
+
+          <TextBox x:Name="SketchCodeBox"
+                   Grid.Column="1"
+                   AcceptsReturn="True"
+                   AcceptsTab="True"
+                   TextWrapping="NoWrap"
+                   FontFamily="{StaticResource TelemetryMonoFont}"
+                   FontSize="12"
+                   LineHeight="18"
+                   Foreground="{StaticResource TextPrimaryBrush}"
+                   Background="Transparent"
+                   BorderThickness="0"
+                   Padding="8,9,16,9"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                   ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                   Text="{Binding SketchCode, Mode=TwoWay}"/>
+        </Grid>
+      </ScrollViewer>
+    </Border>
+
+    <!-- ==================== COMPACT COMPILER OUTPUT STRIP ==================== -->
+    <Border Grid.Row="3"
+            Background="{StaticResource SurfaceRecessedBrush}"
+            BorderBrush="{StaticResource BorderSubtleBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="8,6"
+            MaxHeight="135">
+      <Grid RowDefinitions="Auto,*">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,4">
+          <TextBlock Grid.Column="0" Classes="MicroHeader" Text="BUILD DIAGNOSTICS" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="1" Text="{Binding FirmwareLineCountText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+          <Button Grid.Column="2" Classes="HudBtn" Command="{Binding OpenCompilerConsoleCommand}" Content="Full Log" Padding="6,2" FontSize="10"/>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <ItemsControl ItemsSource="{Binding CompilerDiagnosticLines}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CompilerLineVm">
+                <Grid ColumnDefinitions="36,*" Margin="0,1">
+                  <TextBlock Grid.Column="0"
+                             Text="{Binding Severity}"
+                             FontFamily="{StaticResource TelemetryMonoFont}"
+                             FontSize="10"
+                             FontWeight="Bold"
+                             Foreground="{Binding TextBrush}"
+                             VerticalAlignment="Top"/>
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding Text}"
+                             FontFamily="{StaticResource TelemetryMonoFont}"
+                             FontSize="10.5"
+                             Foreground="{StaticResource TextSecondaryBrush}"
+                             TextWrapping="Wrap"/>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,268 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ElectroFlow.App.ViewModels"
+        xmlns:controls="using:ElectroFlow.App.Controls"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
+        x:Class="ElectroFlow.App.Views.ComponentLibraryWindow"
+        x:DataType="vm:ComponentLibraryViewModel"
+        Title="EmbedSense AI Studio — Component Import &amp; 3D Package Studio"
+        Width="1200" Height="740"
+        MinWidth="980" MinHeight="640"
+        CanResize="True"
+        WindowDecorations="Full"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="38"
+        chrome:WindowDrawnDecorations.TitleBarDecorations="None"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource ShellBaseBrush}">
+
+  <Grid RowDefinitions="38,Auto,*,Auto" Background="{StaticResource CanvasVoidBrush}">
+    <!-- Custom Obsidian Studio Title Bar -->
+    <Border Grid.Row="0"
+            Background="{StaticResource ShellBaseBrush}"
+            BorderBrush="{StaticResource BorderSubtleBrush}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnTitleBarPressed">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="14,0,0,0">
+          <Border Background="{StaticResource SurfaceElevatedBrush}"
+                  BorderBrush="{StaticResource AccentAiGradient}"
+                  BorderThickness="1"
+                  CornerRadius="5"
+                  Width="22" Height="22">
+            <Path Data="{StaticResource IconCube}" Width="12" Height="12" Stretch="Uniform"
+                  Stroke="{StaticResource AccentCyanBrush}" StrokeThickness="1.5"
+                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <TextBlock Text="EmbedSense AI Studio" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+          <TextBlock Text="·" FontSize="12" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+          <TextBlock Text="Component Import &amp; 3D Hardware Inspection Studio" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+        </StackPanel>
+        <Button Grid.Column="1" Classes="CaptionCloseBtn" Click="OnCloseClicked" ToolTip.Tip="Close Studio">
+          <Path Data="{StaticResource IconWinClose}" Width="10" Height="10" Stretch="Uniform" Stroke="{StaticResource TextPrimaryBrush}" StrokeThickness="1.4" StrokeLineCap="Round"/>
+        </Button>
+      </Grid>
+    </Border>
+
+    <!-- Studio Action Bar -->
+    <Border Grid.Row="1"
+            Background="{StaticResource SurfacePrimaryBrush}"
+            BorderBrush="{StaticResource BorderSubtleBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="12,8">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
+          <Button Classes="AccentBtn" Click="OnImportLibraryClicked" ToolTip.Tip="Import Proteus .LIB/.IDX/.EDF/.MOD, SPICE .SUB, KiCad, or .efcomp">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Path Data="{StaticResource IconImport}" Width="13" Height="13" Stretch="Uniform" Stroke="#FFFFFF" StrokeThickness="1.6"/>
+              <TextBlock Text="Import Library (.LIB / SPICE / KiCad)" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Classes="ToolbarBtn" Click="OnImport3DModelClicked" ToolTip.Tip="Import 3D CAD package (.step, .stp, .obj, .stl, .wrl)">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Path Data="{StaticResource IconCube}" Width="13" Height="13" Stretch="Uniform" Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.6"/>
+              <TextBlock Text="Import 3D Model (.STEP / .OBJ / .STL / .WRL)" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button Classes="ToolbarBtn" Command="{Binding CreateBlankCustomPartCommand}" ToolTip.Tip="Create new custom component from scratch">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Path Data="{StaticResource IconPlus}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource StatusNominalBrush}" StrokeThickness="1.7"/>
+              <TextBlock Text="New Custom Part" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <TextBlock Grid.Column="1"
+                   Text="{Binding StatusBanner}"
+                   FontSize="11.5"
+                   Foreground="{StaticResource TextSecondaryBrush}"
+                   VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis"/>
+      </Grid>
+    </Border>
+
+    <!-- 3-Column Obsidian Studio Workspace -->
+    <Grid Grid.Row="2" ColumnDefinitions="265,*,395" Margin="10" ColumnSpacing="10">
+      <!-- Column 0: Discovered & Custom Parts List -->
+      <Border Grid.Column="0" Classes="InspectorCard" Padding="10">
+        <Grid RowDefinitions="Auto,Auto,*">
+          <TextBlock Grid.Row="0" Classes="MicroHeader" Text="DISCOVERED &amp; USER PARTS" Margin="2,0,0,7"/>
+          <TextBox Grid.Row="1" Classes="DarkInput" PlaceholderText="Filter parts or footprints..." Text="{Binding FilterText}" Margin="0,0,0,7"/>
+          <ListBox Grid.Row="2"
+                   ItemsSource="{Binding FilteredCandidates}"
+                   SelectedItem="{Binding SelectedCandidate}"
+                   Background="{StaticResource SurfaceRecessedBrush}"
+                   BorderBrush="{StaticResource BorderSubtleBrush}"
+                   BorderThickness="1"
+                   CornerRadius="7">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:LibraryCandidateItem">
+                <StackPanel Margin="3,4" Spacing="2">
+                  <TextBlock Text="{Binding DisplayName}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                  <TextBlock Text="{Binding Subtitle}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+
+      <!-- Column 1: Part Definition & Pinout Table -->
+      <Border Grid.Column="1" Classes="InspectorCard" Padding="12">
+        <ScrollViewer Padding="0,0,12,0">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="MicroHeader" Text="COMPONENT DEFINITION &amp; PINOUT"/>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+              <StackPanel Grid.Column="0" Spacing="3">
+                <TextBlock Text="Display Name" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <TextBox Classes="DarkInput" Text="{Binding DisplayName}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="3">
+                <TextBlock Text="Unique Type ID" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <TextBox Classes="DarkInput" Text="{Binding TypeId}" FontFamily="{StaticResource TelemetryMonoFont}"/>
+              </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+              <StackPanel Grid.Column="0" Spacing="3">
+                <TextBlock Text="Category" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <ComboBox ItemsSource="{Binding CategoryOptions}" SelectedItem="{Binding SelectedCategory}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="3">
+                <TextBlock Text="Prefix (U, R, D...)" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <TextBox Classes="DarkInput" Text="{Binding DesignatorPrefix}" FontFamily="{StaticResource TelemetryMonoFont}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2" Spacing="3">
+                <TextBlock Text="Symbol Accent" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <ComboBox ItemsSource="{Binding AccentColors}" SelectedItem="{Binding AccentColorHex}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+              <StackPanel Grid.Column="0" Spacing="3">
+                <TextBlock Text="PCB Footprint / Package" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <ComboBox ItemsSource="{Binding FootprintOptions}" SelectedItem="{Binding PackageFootprint}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="3">
+                <TextBlock Text="2D Pin Arrangement" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <ComboBox ItemsSource="{Binding LayoutOptions}" SelectedItem="{Binding LayoutStyle}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+              <StackPanel Grid.Column="0" Spacing="3">
+                <TextBlock Text="SPICE Simulation Model" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <ComboBox ItemsSource="{Binding SimBehaviorOptions}" SelectedItem="{Binding SelectedSimBehavior}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="3">
+                <TextBlock Text="Default Value (Ω / V / µF / Vf)" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <TextBox Classes="DarkInput" Text="{Binding DefaultParamValue}" FontFamily="{StaticResource TelemetryMonoFont}"/>
+              </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+              <TextBox Grid.Column="0" Classes="DarkInput" IsReadOnly="True" PlaceholderText="Optional 3D model (.step / .obj / .stl / .wrl)..." Text="{Binding Model3DPath}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10.5"/>
+              <Button Grid.Column="1" Classes="ToolbarBtn" Content="Attach 3D" Click="OnAttach3DClicked" Padding="9,5" FontSize="11"/>
+              <Button Grid.Column="2" Classes="ToolbarBtn" Content="Load SVG" Click="OnImportSvgClicked" Padding="9,5" FontSize="11"/>
+            </Grid>
+
+            <!-- Pinout Table -->
+            <Border Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="10">
+              <StackPanel Spacing="7">
+                <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                  <TextBlock Grid.Column="0" Classes="MicroHeader" Text="PIN DEFINITIONS (10PX GRID ALIGNED)" VerticalAlignment="Center"/>
+                  <Button Grid.Column="1" Classes="ToolbarBtn" Command="{Binding AddPinCommand}" Content="+ Pin" Padding="8,3" FontSize="10.5" Margin="0,0,4,0"/>
+                  <Button Grid.Column="2" Classes="ToolbarBtn" Command="{Binding RemoveLastPinCommand}" Content="- Pin" Padding="8,3" FontSize="10.5" Margin="0,0,4,0"/>
+                  <Button Grid.Column="3" Classes="HudBtn" Command="{Binding RegenerateSymbolFromPinsCommand}" Content="Sync SVG" Padding="8,3" FontSize="10.5"/>
+                </Grid>
+
+                <ItemsControl ItemsSource="{Binding PinRows}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:EditablePinRow">
+                      <Grid ColumnDefinitions="*,90,115" ColumnSpacing="6" Margin="0,2">
+                        <TextBox Grid.Column="0" Classes="DarkInput" Text="{Binding Name}" PlaceholderText="Pin Name" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" LostFocus="OnPinEdited"/>
+                        <TextBox Grid.Column="1" Classes="DarkInput" Text="{Binding Label}" PlaceholderText="Label" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" LostFocus="OnPinEdited"/>
+                        <ComboBox Grid.Column="2" ItemsSource="{Binding PinKindOptions}" SelectedItem="{Binding Kind}" SelectionChanged="OnPinKindChanged" HorizontalAlignment="Stretch" FontSize="11"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+
+      <!-- Column 2: 2D Schematic Symbol Preview + Upgraded 3D Hardware Inspection Panel -->
+      <Grid Grid.Column="2" RowDefinitions="215,*" RowSpacing="10">
+        <!-- 2D Vector Symbol Preview Card -->
+        <Border Grid.Row="0" Classes="InspectorCard" Padding="10">
+          <Grid RowDefinitions="Auto,*,Auto">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+              <TextBlock Grid.Column="0" Classes="MicroHeader" Text="2D SCHEMATIC SYMBOL" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="{Binding PackageFootprint}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{StaticResource AccentCyanSoftBrush}"/>
+            </Grid>
+            <Border Grid.Row="1" Background="{StaticResource CanvasVoidBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="7" Margin="0,7">
+              <Image Source="{Binding Preview2DBitmap}" Stretch="Uniform" Margin="10"/>
+            </Border>
+            <TextBlock Grid.Row="2" Text="{Binding PreviewDimensionsText}" TextWrapping="Wrap" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+          </Grid>
+        </Border>
+
+        <!-- 3D Hardware Inspection Viewport + Floating Studio HUD -->
+        <Border Grid.Row="1" Classes="InspectorCard" Padding="10">
+          <Grid RowDefinitions="Auto,*">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,7">
+              <TextBlock Grid.Column="0" Classes="MicroHeader" Text="3D HARDWARE INSPECTION" VerticalAlignment="Center"/>
+              <Border Grid.Column="1" Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="4" Padding="6,2">
+                <TextBlock Text="Drag: Orbit  ·  Wheel: Zoom" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="9.5" Foreground="{StaticResource TextMutedBrush}"/>
+              </Border>
+            </Grid>
+
+            <Border Grid.Row="1"
+                    Background="{StaticResource CanvasVoidBrush}"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    ClipToBounds="True">
+              <Grid>
+                <controls:Model3DPreviewControl x:Name="Preview3D"/>
+
+                <!-- Floating Studio Bottom Camera Control Pill (above Skia metrics bar) -->
+                <Border Classes="HudPill"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,0,28"
+                        Padding="8,5">
+                  <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <ToggleButton Classes="ToolToggle" IsChecked="{Binding AutoRotate3D}" Content="Orbit Spin" Padding="8,4" FontSize="10.5" Click="On3DOptionChanged"/>
+                    <ToggleButton Classes="ToolToggle" IsChecked="{Binding Wireframe3D}" Content="Wireframe" Padding="8,4" FontSize="10.5" Click="On3DOptionChanged"/>
+                    <Border Width="1" Height="16" Background="{StaticResource BorderSubtleBrush}"/>
+                    <Button Classes="HudBtn" Content="Reset View" Click="OnReset3DCameraClicked" Padding="8,4" FontSize="10.5"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </Border>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- Bottom Action Bar -->
+    <Border Grid.Row="3" Background="{StaticResource SurfacePrimaryBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="12,9">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="7">
+          <Button Classes="ToolbarBtn" Click="OnExportEfcompClicked" Content="Export .efcomp Package"/>
+          <Button Classes="DangerBtn" Command="{Binding DeleteSavedPartCommand}" IsVisible="{Binding CanDeleteSaved}" Content="Delete Custom Part"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+          <Button Classes="ToolbarBtn" Command="{Binding SaveToLibraryCommand}" Content="Save to Library"/>
+          <Button Classes="AccentBtn" Command="{Binding SaveAndPlaceCommand}" Content="Save &amp; Place on Schematic"/>
+          <Button Classes="ToolbarBtn" Click="OnCloseClicked" Content="Close"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

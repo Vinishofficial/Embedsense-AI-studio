@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS2008</NoWarn>
+    <NativeBuildDir>$(MSBuildProjectDirectory)\bin\$(Configuration)\x64</NativeBuildDir>
+    <NativeDllPath>$(NativeBuildDir)\ElectroFlow.NativeBridge.dll</NativeDllPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <NativeSource Include="$(MSBuildProjectDirectory)\include\*.h" />
+    <NativeSource Include="$(MSBuildProjectDirectory)\include\*.hpp" />
+    <NativeSource Include="$(MSBuildProjectDirectory)\src\*.cpp" />
+    <NativeSource Include="$(MSBuildProjectDirectory)\src\*.hpp" />
+    <NativeSource Include="$(MSBuildProjectDirectory)\build_native.cmd" />
+    <None Include="$(MSBuildProjectDirectory)\CMakeLists.txt" />
+    <None Include="$(MSBuildProjectDirectory)\ElectroFlow.NativeBridge.vcxproj" />
+  </ItemGroup>
+
+  <Target Name="BuildNativeCppBridge"
+          BeforeTargets="CoreCompile"
+          Inputs="@(NativeSource)"
+          Outputs="$(NativeDllPath)">
+    <Message Importance="high" Text="Building ElectroFlow.NativeBridge.dll ($(Configuration) x64)..." />
+    <Exec Command="cmd.exe /c &quot;&quot;$(MSBuildProjectDirectory)\build_native.cmd&quot; &quot;$(Configuration)&quot; &quot;$(MSBuildProjectDirectory)&quot; &quot;$(NativeBuildDir)&quot;&quot;" />
+  </Target>
+
+  <Target Name="CoreCompile" />
+  <Target Name="CopyFilesToOutputDirectory" />
+
+  <Target Name="CleanNativeCppBridge" AfterTargets="Clean">
+    <RemoveDir Directories="$(MSBuildProjectDirectory)\bin\$(Configuration)" />
+    <RemoveDir Directories="$(MSBuildProjectDirectory)\obj\$(Configuration)" />
+  </Target>
+</Project>

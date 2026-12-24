@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "title": "01 - Interactive LED Brightness & Overcurrent Burnout",
+  "components": [
+    {
+      "id": "demo1v1",
+      "typeId": "dc_source",
+      "designator": "V1",
+      "displayName": "5V DC Source",
+      "x": 60,
+      "y": 140,
+      "width": 80,
+      "height": 80,
+      "originX": 40,
+      "originY": 40,
+      "rotation": 0,
+      "pins": [
+        { "name": "POS", "label": "+", "localX": 40, "localY": 0, "kind": "power", "arduinoPinNumber": null },
+        { "name": "NEG", "label": "-", "localX": 40, "localY": 80, "kind": "ground", "arduinoPinNumber": null }
+      ],
+      "properties": {
+        "voltageVolts": "5"
+      }
+    },
+    {
+      "id": "demo1sw1",
+      "typeId": "toggle_switch",
+      "designator": "SW1",
+      "displayName": "Toggle Switch",
+      "x": 180,
+      "y": 90,
+      "width": 80,
+      "height": 60,
+      "originX": 40,
+      "originY": 30,
+      "rotation": 0,
+      "pins": [
+        { "name": "1", "label": "1", "localX": 0, "localY": 30, "kind": "passive", "arduinoPinNumber": null },
+        { "name": "2", "label": "2", "localX": 80, "localY": 30, "kind": "passive", "arduinoPinNumber": null }
+      ],
+      "properties": {
+        "isClosed": "true"
+      }
+    },
+    {
+      "id": "demo1rv1",
+      "typeId": "potentiometer",
+      "designator": "RV1",
+      "displayName": "Rotary Potentiometer",
+      "x": 320,
+      "y": 80,
+      "width": 100,
+      "height": 80,
+      "originX": 50,
+      "originY": 40,
+      "rotation": 0,
+      "pins": [
+        { "name": "1", "label": "1", "localX": 0, "localY": 40, "kind": "passive", "arduinoPinNumber": null },
+        { "name": "3", "label": "3", "localX": 100, "localY": 40, "kind": "passive", "arduinoPinNumber": null },
+        { "name": "2", "label": "W", "localX": 50, "localY": 80, "kind": "passive", "arduinoPinNumber": null }
+      ],
+      "properties": {
+        "resistanceOhms": "1000",
+        "potPosition": "0.5"
+      }
+    },
+    {
+      "id": "demo1r1",
+      "typeId": "resistor",
+      "designator": "R1",
+      "displayName": "Resistor",
+      "x": 480,
+      "y": 140,
+      "width": 100,
+      "height": 40,
+      "originX": 50,
+      "originY": 20,
+      "rotation": 0,
+      "pins": [
+        { "name": "1", "label": "1", "localX": 0, "localY": 20, "kind": "passive", "arduinoPinNumber": null },
+        { "name": "2", "label": "2", "localX": 100, "localY": 20, "kind": "passive", "arduinoPinNumber": null }
+      ],
+      "properties": {
+        "resistanceOhms": "47"
+      }
+    },
+    {
+      "id": "demo1d1",
+      "typeId": "led_red",
+      "designator": "D1",
+      "displayName": "Red LED",
+      "x": 620,
+      "y": 130,
+      "width": 80,
+      "height": 60,
+      "originX": 40,
+      "originY": 30,
+      "rotation": 0,
+      "pins": [
+        { "name": "A", "label": "+", "localX": 0, "localY": 30, "kind": "passive", "arduinoPinNumber": null },
+        { "name": "K", "label": "-", "localX": 80, "localY": 30, "kind": "passive", "arduinoPinNumber": null }
+      ],
+      "properties": {
+        "color": "Red",
+        "forwardVoltage": "1.85",
+        "maxCurrentMa": "40"
+      }
+    },
+    {
+      "id": "demo1gnd",
+      "typeId": "ground",
+      "designator": "GND1",
+      "displayName": "Ground (GND)",
+      "x": 80,
+      "y": 260,
+      "width": 40,
+      "height": 40,
+      "originX": 20,
+      "originY": 20,
+      "rotation": 0,
+      "pins": [
+        { "name": "GND", "label": "GND", "localX": 20, "localY": 0, "kind": "ground", "arduinoPinNumber": null }
+      ],
+      "properties": {}
+    }
+  ],
+  "wires": [
+    {
+      "id": "d1w1",
+      "startPin": { "componentId": "demo1v1", "pinName": "POS" },
+      "endPin": { "componentId": "demo1sw1", "pinName": "1" },
+      "points": [ { "x": 100, "y": 140 }, { "x": 100, "y": 120 }, { "x": 180, "y": 120 } ]
+    },
+    {
+      "id": "d1w2",
+      "startPin": { "componentId": "demo1sw1", "pinName": "2" },
+      "endPin": { "componentId": "demo1rv1", "pinName": "3" },
+      "points": [ { "x": 260, "y": 120 }, { "x": 260, "y": 60 }, { "x": 420, "y": 60 }, { "x": 420, "y": 120 } ]
+    },
+    {
+      "id": "d1w3",
+      "startPin": { "componentId": "demo1rv1", "pinName": "2" },
+      "endPin": { "componentId": "demo1r1", "pinName": "1" },
+      "points": [ { "x": 370, "y": 160 }, { "x": 480, "y": 160 } ]
+    },
+    {
+      "id": "d1w4",
+      "startPin": { "componentId": "demo1r1", "pinName": "2" },
+      "endPin": { "componentId": "demo1d1", "pinName": "A" },
+      "points": [ { "x": 580, "y": 160 }, { "x": 620, "y": 160 } ]
+    },
+    {
+      "id": "d1w5",
+      "startPin": { "componentId": "demo1d1", "pinName": "K" },
+      "endPin": { "componentId": "demo1v1", "pinName": "NEG" },
+      "points": [ { "x": 700, "y": 160 }, { "x": 700, "y": 240 }, { "x": 100, "y": 240 }, { "x": 100, "y": 220 } ]
+    },
+    {
+      "id": "d1w6",
+      "startPin": { "componentId": "demo1v1", "pinName": "NEG" },
+      "endPin": { "componentId": "demo1gnd", "pinName": "GND" },
+      "points": [ { "x": 100, "y": 220 }, { "x": 100, "y": 260 } ]
+    }
+  ],
+  "probes": [
+    {
+      "id": "d1p1",
+      "label": "CH1",
+      "targetKind": "wire",
+      "targetId": "d1w4",
+      "channelIndex": 0,
+      "colorHex": "#38BDF8",
+      "worldX": 600,
+      "worldY": 160
+    }
+  ],
+  "viewportPanX": 80,
+  "viewportPanY": 80,
+  "viewportZoom": 1.0
+}

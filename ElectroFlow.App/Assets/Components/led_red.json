@@ -1,0 +1,19 @@
+{
+  "typeId": "led_red",
+  "displayName": "Red LED",
+  "category": "Indicators",
+  "designatorPrefix": "D",
+  "width": 80,
+  "height": 60,
+  "originX": 40,
+  "originY": 30,
+  "pins": [
+    { "name": "A", "label": "+", "localX": 0, "localY": 30, "kind": "passive" },
+    { "name": "K", "label": "-", "localX": 80, "localY": 30, "kind": "passive" }
+  ],
+  "defaultProperties": {
+    "color": "Red",
+    "forwardVoltage": "1.85",
+    "maxCurrentMa": "40"
+  }
+}

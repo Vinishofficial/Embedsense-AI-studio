@@ -1,0 +1,17 @@
+{
+  "typeId": "capacitor",
+  "displayName": "Electrolytic Capacitor",
+  "category": "Passives",
+  "designatorPrefix": "C",
+  "width": 80,
+  "height": 60,
+  "originX": 40,
+  "originY": 30,
+  "pins": [
+    { "name": "POS", "label": "+", "localX": 0, "localY": 30, "kind": "passive" },
+    { "name": "NEG", "label": "-", "localX": 80, "localY": 30, "kind": "passive" }
+  ],
+  "defaultProperties": {
+    "capacitanceFarads": "0.0001"
+  }
+}

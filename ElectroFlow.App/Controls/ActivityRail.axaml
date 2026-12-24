@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ElectroFlow.App.ViewModels"
+             x:Class="ElectroFlow.App.Controls.ActivityRail"
+             x:DataType="vm:MainWindowViewModel"
+             Width="46">
+
+  <Border Background="{StaticResource ShellBaseBrush}"
+          BorderBrush="{StaticResource BorderSubtleBrush}"
+          BorderThickness="0,0,1,0"
+          Padding="0,8">
+    <Grid RowDefinitions="*,Auto">
+      <!-- Top Navigation Buttons with 3px Glowing Cyan Indicator -->
+      <StackPanel Grid.Row="0" Spacing="6" HorizontalAlignment="Stretch">
+        <Grid ColumnDefinitions="3,*">
+          <Border Grid.Column="0" Height="22" CornerRadius="1.5" Background="{StaticResource AccentCyanBrush}"
+                  IsVisible="{Binding Layout.IsComponentsRailActive}"/>
+          <ToggleButton Grid.Column="1" Classes="RailBtn"
+                        IsChecked="{Binding Layout.IsComponentsRailActive, Mode=OneWay}"
+                        Command="{Binding Layout.SelectActivityCommand}"
+                        CommandParameter="Components"
+                        HorizontalAlignment="Center"
+                        ToolTip.Tip="Hardware Component Library">
+            <Path Data="{StaticResource IconComponents}" Width="18" Height="18" Stretch="Uniform"
+                  Stroke="{Binding $parent[ToggleButton].Foreground}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+          </ToggleButton>
+        </Grid>
+
+        <Grid ColumnDefinitions="3,*">
+          <Border Grid.Column="0" Height="22" CornerRadius="1.5" Background="{StaticResource AccentCyanBrush}"
+                  IsVisible="{Binding Layout.IsUserLibRailActive}"/>
+          <ToggleButton Grid.Column="1" Classes="RailBtn"
+                        IsChecked="{Binding Layout.IsUserLibRailActive, Mode=OneWay}"
+                        Command="{Binding Layout.SelectActivityCommand}"
+                        CommandParameter="UserLibrary"
+                        HorizontalAlignment="Center"
+                        ToolTip.Tip="User Custom Parts Library">
+            <Path Data="{StaticResource IconUserLib}" Width="18" Height="18" Stretch="Uniform"
+                  Stroke="{Binding $parent[ToggleButton].Foreground}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+          </ToggleButton>
+        </Grid>
+
+        <Grid ColumnDefinitions="3,*">
+          <Button Grid.Column="1" Classes="ToolbarBtn"
+                  Background="Transparent" BorderThickness="0"
+                  Width="36" Height="36" Padding="0"
+                  HorizontalAlignment="Center"
+                  HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                  Command="{Binding Layout.SelectActivityCommand}"
+                  CommandParameter="ImportStudio"
+                  ToolTip.Tip="Component Import &amp; 3D Package Studio">
+            <Path Data="{StaticResource IconImport}" Width="18" Height="18" Stretch="Uniform"
+                  Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+          </Button>
+        </Grid>
+
+        <Grid ColumnDefinitions="3,*">
+          <Border Grid.Column="0" Height="22" CornerRadius="1.5" Background="{StaticResource AccentCyanBrush}"
+                  IsVisible="{Binding Layout.IsDemosRailActive}"/>
+          <ToggleButton Grid.Column="1" Classes="RailBtn"
+                        IsChecked="{Binding Layout.IsDemosRailActive, Mode=OneWay}"
+                        Command="{Binding Layout.SelectActivityCommand}"
+                        CommandParameter="Demos"
+                        HorizontalAlignment="Center"
+                        ToolTip.Tip="Demo &amp; Recent Circuits">
+            <Path Data="{StaticResource IconDemos}" Width="18" Height="18" Stretch="Uniform"
+                  Stroke="{Binding $parent[ToggleButton].Foreground}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+          </ToggleButton>
+        </Grid>
+
+        <Grid ColumnDefinitions="3,*">
+          <Border Grid.Column="0" Height="22" CornerRadius="1.5" Background="{StaticResource AccentCyanBrush}"
+                  IsVisible="{Binding Layout.IsSearchRailActive}"/>
+          <ToggleButton Grid.Column="1" Classes="RailBtn"
+                        IsChecked="{Binding Layout.IsSearchRailActive, Mode=OneWay}"
+                        Command="{Binding Layout.SelectActivityCommand}"
+                        CommandParameter="Search"
+                        HorizontalAlignment="Center"
+                        ToolTip.Tip="Search Hardware Library">
+            <Path Data="{StaticResource IconSearch}" Width="18" Height="18" Stretch="Uniform"
+                  Stroke="{Binding $parent[ToggleButton].Foreground}" StrokeThickness="1.5" StrokeLineCap="Round"/>
+          </ToggleButton>
+        </Grid>
+      </StackPanel>
+
+      <!-- Bottom Quick Controls -->
+      <StackPanel Grid.Row="1" Spacing="6" HorizontalAlignment="Center">
+        <ToggleButton Classes="RailBtn"
+                      IsChecked="{Binding Layout.IsLeftSidebarExpanded}"
+                      ToolTip.Tip="Collapse / Expand Sidebar">
+          <Path Data="{StaticResource IconPanelLeft}" Width="17" Height="17" Stretch="Uniform"
+                Stroke="{Binding $parent[ToggleButton].Foreground}" StrokeThickness="1.5" StrokeLineCap="Round"/>
+        </ToggleButton>
+        <ToggleButton Classes="RailBtn"
+                      IsChecked="{Binding IsSettingsExpanded}"
+                      ToolTip.Tip="Workspace &amp; Motion Settings">
+          <Path Data="{StaticResource IconSettings}" Width="17" Height="17" Stretch="Uniform"
+                Stroke="{Binding $parent[ToggleButton].Foreground}" StrokeThickness="1.5" StrokeLineCap="Round"/>
+        </ToggleButton>
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

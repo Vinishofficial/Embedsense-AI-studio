@@ -1,0 +1,16 @@
+{
+  "typeId": "servo_sg90",
+  "displayName": "Micro Servo (SG90)",
+  "category": "Actuators",
+  "designatorPrefix": "M",
+  "width": 120,
+  "height": 100,
+  "originX": 60,
+  "originY": 50,
+  "pins": [
+    { "name": "GND", "label": "GND", "localX": 40, "localY": 100, "kind": "ground" },
+    { "name": "VCC", "label": "VCC", "localX": 60, "localY": 100, "kind": "power" },
+    { "name": "PWM", "label": "PWM", "localX": 80, "localY": 100, "kind": "digitalIO" }
+  ],
+  "defaultProperties": {}
+}

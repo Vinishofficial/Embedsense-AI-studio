@@ -1,0 +1,294 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ElectroFlow.App.ViewModels"
+             xmlns:controls="using:ElectroFlow.App.Controls"
+             x:Class="ElectroFlow.App.Controls.EngineeringConsole"
+             x:DataType="vm:MainWindowViewModel"
+             Background="{StaticResource SurfacePrimaryBrush}">
+
+  <Border BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,0">
+    <Grid RowDefinitions="34,*">
+
+      <!-- ==================== INSTRUMENTATION DECK HEADER ==================== -->
+      <Border Grid.Row="0" Background="{StaticResource SurfaceElevatedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="8,0">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <RadioButton Classes="PillTab" GroupName="ConsoleDeckTabs" IsChecked="{Binding Layout.IsScopeConsoleActive, Mode=TwoWay}" Padding="10,4">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Path Data="{StaticResource IconScope}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource AccentCyanSoftBrush}" StrokeThickness="1.5"/>
+                <TextBlock Text="Virtual Oscilloscope" FontSize="11"/>
+              </StackPanel>
+            </RadioButton>
+
+            <RadioButton Classes="PillTab" GroupName="ConsoleDeckTabs" IsChecked="{Binding Layout.IsSerialConsoleActive, Mode=TwoWay}" Padding="10,4">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Path Data="{StaticResource IconSerial}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource StatusNominalBrush}" StrokeThickness="1.5"/>
+                <TextBlock Text="Serial Monitor" FontSize="11"/>
+              </StackPanel>
+            </RadioButton>
+
+            <RadioButton Classes="PillTab" GroupName="ConsoleDeckTabs" IsChecked="{Binding Layout.IsCompilerConsoleActive, Mode=TwoWay}" Padding="10,4">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Path Data="{StaticResource IconCode}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource AccentGoldBrush}" StrokeThickness="1.5"/>
+                <TextBlock Text="Compiler Output" FontSize="11"/>
+              </StackPanel>
+            </RadioButton>
+
+            <RadioButton Classes="PillTab" GroupName="ConsoleDeckTabs" IsChecked="{Binding Layout.IsDiagnosticsConsoleActive, Mode=TwoWay}" Padding="10,4">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Path Data="{StaticResource IconInspector}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource AccentCyanBrush}" StrokeThickness="1.5"/>
+                <TextBlock Text="Simulation Diagnostics" FontSize="11"/>
+              </StackPanel>
+            </RadioButton>
+
+            <RadioButton Classes="PillTab" GroupName="ConsoleDeckTabs" IsChecked="{Binding Layout.IsAiActivityConsoleActive, Mode=TwoWay}" Padding="10,4">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Path Data="{StaticResource IconAiSparkle}" Width="12" Height="12" Stretch="Uniform" Stroke="{StaticResource AccentVioletBrush}" StrokeThickness="1.5"/>
+                <TextBlock Text="AI Activity" FontSize="11"/>
+              </StackPanel>
+            </RadioButton>
+          </StackPanel>
+
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Button Classes="HudBtn"
+                    Command="{Binding Layout.ToggleBottomConsoleCommand}"
+                    Padding="8,3"
+                    FontSize="10.5"
+                    ToolTip.Tip="Collapse or restore Engineering Console">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Path Data="{StaticResource IconPanelBottom}" Width="11" Height="11" Stretch="Uniform" Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.5"/>
+                <TextBlock Text="Hide Console" IsVisible="{Binding Layout.IsBottomConsoleExpanded}"/>
+                <TextBlock Text="Open Console" IsVisible="{Binding !Layout.IsBottomConsoleExpanded}"/>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- ==================== CONSOLE CONTENT BODY ==================== -->
+      <Panel Grid.Row="1" IsVisible="{Binding Layout.IsBottomConsoleExpanded}">
+
+        <!-- 0: VIRTUAL OSCILLOSCOPE -->
+        <Grid IsVisible="{Binding Layout.IsScopeConsoleActive}" ColumnDefinitions="*,256" Margin="8" ColumnSpacing="8">
+          <Border Grid.Column="0"
+                  Background="{StaticResource CanvasVoidBrush}"
+                  BorderBrush="{StaticResource BorderSubtleBrush}"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  ClipToBounds="True">
+            <Grid>
+              <controls:OscilloscopeControl x:Name="ScopeControl"/>
+
+              <!-- Live Channel Readout Overlay Pills -->
+              <ItemsControl ItemsSource="{Binding ScopeChannelBadges}"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="8"
+                            IsHitTestVisible="False">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="5"/>
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ScopeChannelBadgeVm">
+                    <Border IsVisible="{Binding IsActive}"
+                            Background="{StaticResource GlassHudFillBrush}"
+                            BorderBrush="{StaticResource BorderSpecularBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="7,3">
+                      <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                        <Ellipse Width="7" Height="7" Fill="{Binding ColorBrush}"/>
+                        <TextBlock Text="{Binding Label}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{Binding Readout}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}"/>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+          </Border>
+
+          <!-- Side DSO Control Deck -->
+          <Border Grid.Column="1" Classes="InspectorCard" Padding="8,6">
+            <StackPanel Spacing="4" VerticalAlignment="Center">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0" Classes="MicroHeader" Text="DSO CONTROLS" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Classes="HudBtn" Command="{Binding AutoScaleScopeCommand}" Content="Auto Scale" Padding="6,2" FontSize="10"/>
+              </Grid>
+
+              <Grid ColumnDefinitions="68,*" RowDefinitions="Auto,Auto" RowSpacing="4" ColumnSpacing="5">
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Volts / Div" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding ScopeVoltsOptions}" SelectedItem="{Binding ScopeVoltsPerDiv, Mode=TwoWay}" HorizontalAlignment="Stretch" FontSize="10.5" Padding="6,2" MinHeight="24"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Time / Div" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding ScopeMsOptions}" SelectedItem="{Binding ScopeMsPerDiv, Mode=TwoWay}" HorizontalAlignment="Stretch" FontSize="10.5" Padding="6,2" MinHeight="24"/>
+              </Grid>
+
+              <StackPanel Spacing="0">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Grid.Column="0" Text="{Binding ScopeTriggerVolts, StringFormat='Trigger: {0:0.0} V'}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{StaticResource AccentGoldBrush}" VerticalAlignment="Center"/>
+                  <Button Grid.Column="1" Classes="HudBtn" Command="{Binding ToggleTriggerEdgeCommand}" Content="{Binding ScopeTriggerEdgeLabel}" Padding="6,1" FontSize="9.5"/>
+                </Grid>
+                <Slider Minimum="0.2" Maximum="4.8" Value="{Binding ScopeTriggerVolts, Mode=TwoWay}" Margin="0,-4,0,-4"/>
+              </StackPanel>
+
+              <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4">
+                <ToggleButton Grid.Column="0" Classes="ToolToggle" IsChecked="{Binding ScopeFrozen, Mode=TwoWay}" Content="Freeze" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="4,3" FontSize="10.5"/>
+                <Button Grid.Column="1" Classes="ToolbarBtn" Command="{Binding ClearScopeSamplesCommand}" Content="Clear" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="4,3" FontSize="10.5"/>
+                <Button Grid.Column="2" Classes="DangerBtn" Command="{Binding ClearProbesCommand}" Content="Drop" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="4,3" FontSize="10.5" ToolTip.Tip="Detach all oscilloscope probes"/>
+              </Grid>
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <!-- 1: SERIAL MONITOR (SIMULATED UART) -->
+        <Grid IsVisible="{Binding Layout.IsSerialConsoleActive}" RowDefinitions="Auto,*,Auto" Margin="8" RowSpacing="6">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Border Background="{StaticResource StatusNominalTintBrush}" BorderBrush="{StaticResource StatusNominalBrush}" BorderThickness="1" CornerRadius="10" Padding="9,3" VerticalAlignment="Center">
+                <TextBlock Text="SIMULATED MCU UART" TextWrapping="NoWrap" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource StatusNominalBrush}"/>
+              </Border>
+              <TextBlock Text="Baud:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+              <ComboBox ItemsSource="{Binding BaudRates}" SelectedItem="{Binding SelectedBaudRate, Mode=TwoWay}" MinWidth="90" FontSize="11"/>
+              <CheckBox IsChecked="{Binding SerialAutoScroll, Mode=TwoWay}" Content="Auto-Scroll" FontSize="11"/>
+              <CheckBox IsChecked="{Binding SerialShowTimestamps, Mode=TwoWay}" Content="Timestamps" FontSize="11"/>
+            </StackPanel>
+            <Button Grid.Column="1" Classes="ToolbarBtn" Command="{Binding ClearSerialCommand}" Content="Clear Terminal" Padding="9,4" FontSize="11"/>
+          </Grid>
+
+          <TextBox x:Name="SerialLogBox"
+                   Grid.Row="1"
+                   Classes="DarkInput"
+                   IsReadOnly="True"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   FontFamily="{StaticResource TelemetryMonoFont}"
+                   FontSize="11.5"
+                   Foreground="{StaticResource StatusNominalBrush}"
+                   Text="{Binding SerialTerminalText}"
+                   PlaceholderText="ATmega328P USART0 serial output appears here during simulation..."/>
+
+          <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="6">
+            <TextBox Grid.Column="0"
+                     Classes="DarkInput"
+                     FontFamily="{StaticResource TelemetryMonoFont}"
+                     FontSize="11.5"
+                     Text="{Binding SerialTxInput, Mode=TwoWay}"
+                     PlaceholderText="Transmit ASCII command to virtual Arduino RX0 (Enter to send)..."
+                     KeyDown="OnSerialTxKeyDown"/>
+            <Button Grid.Column="1" Classes="AccentBtn" Command="{Binding SendSerialInputCommand}" Content="Send TX" Padding="14,5" FontSize="11.5"/>
+          </Grid>
+        </Grid>
+
+        <!-- 2: COMPILER OUTPUT -->
+        <Grid IsVisible="{Binding Layout.IsCompilerConsoleActive}" RowDefinitions="Auto,*" Margin="8" RowSpacing="6">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Border Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="8,2">
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Ellipse Width="7" Height="7" Fill="{Binding FirmwareBuildStatusBrush}"/>
+                  <TextBlock Text="{Binding FirmwareBuildStatusBadge}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                </StackPanel>
+              </Border>
+              <TextBlock Text="{Binding FirmwareCompilerBackendText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+            </StackPanel>
+            <Button Grid.Column="1" Classes="AccentBtn" Command="{Binding CompileAndUploadCommand}" Content="Recompile &amp; Upload" Padding="10,4" FontSize="11"/>
+          </Grid>
+
+          <Border Grid.Row="1" Background="{StaticResource CanvasVoidBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="7" Padding="8">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <ItemsControl ItemsSource="{Binding CompilerDiagnosticLines}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:CompilerLineVm">
+                    <Grid ColumnDefinitions="32,42,*" ColumnSpacing="6" Margin="0,1.5">
+                      <TextBlock Grid.Column="0" Text="{Binding LineNumber}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}" TextAlignment="Right"/>
+                      <TextBlock Grid.Column="1" Text="{Binding Severity}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" FontWeight="Bold" Foreground="{Binding TextBrush}"/>
+                      <TextBlock Grid.Column="2" Text="{Binding Text}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Border>
+        </Grid>
+
+        <!-- 3: SIMULATION DIAGNOSTICS -->
+        <Grid IsVisible="{Binding Layout.IsDiagnosticsConsoleActive}" ColumnDefinitions="*,*" Margin="8" ColumnSpacing="8">
+          <Border Grid.Column="0" Classes="InspectorCard" Padding="9,8">
+            <Grid RowDefinitions="Auto,*">
+              <TextBlock Grid.Row="0" Classes="MicroHeader" Text="NET VOLTAGES (LIVE SPICE / CO-SIM)" Margin="0,0,0,6"/>
+              <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding DiagnosticsNetRows}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DiagnosticNetRowVm">
+                      <Border Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="7,4" Margin="0,2">
+                        <Grid ColumnDefinitions="*,Auto,88">
+                          <TextBlock Grid.Column="0" Text="{Binding NetName}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" Foreground="{StaticResource TextPrimaryBrush}"/>
+                          <Border Grid.Column="1" Background="{StaticResource SurfaceElevatedBrush}" CornerRadius="4" Padding="5,1" Margin="6,0">
+                            <TextBlock Text="{Binding RoleBadge}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="9.5" FontWeight="Bold" Foreground="{Binding AccentBrush}"/>
+                          </Border>
+                          <TextBlock Grid.Column="2" Text="{Binding VoltageText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" FontWeight="Bold" Foreground="{Binding AccentBrush}" TextAlignment="Right"/>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+
+          <Border Grid.Column="1" Classes="InspectorCard" Padding="9,8">
+            <Grid RowDefinitions="Auto,*">
+              <TextBlock Grid.Row="0" Classes="MicroHeader" Text="COMPONENT CURRENTS &amp; STATES" Margin="0,0,0,6"/>
+              <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding DiagnosticsComponentRows}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DiagnosticComponentRowVm">
+                      <Border Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="7,4" Margin="0,2">
+                        <Grid ColumnDefinitions="64,*,84,Auto" ColumnSpacing="6">
+                          <TextBlock Grid.Column="0" Text="{Binding Designator}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AccentCyanSoftBrush}"/>
+                          <TextBlock Grid.Column="1" Text="{Binding DisplayName}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                          <TextBlock Grid.Column="2" Text="{Binding CurrentText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="11" Foreground="{StaticResource TextPrimaryBrush}" TextAlignment="Right"/>
+                          <TextBlock Grid.Column="3" Text="{Binding StateText}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10" Foreground="{Binding StateBrush}"/>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+        </Grid>
+
+        <!-- 4: AI ACTIVITY FEED -->
+        <Border IsVisible="{Binding Layout.IsAiActivityConsoleActive}" Classes="InspectorCard" Margin="8" Padding="9,8">
+          <Grid RowDefinitions="Auto,*">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+              <TextBlock Grid.Column="0" Classes="MicroHeader" Text="EMBEDSENSE AI ENGINEERING AUDIT LOG" VerticalAlignment="Center"/>
+              <Button Grid.Column="1" Classes="AiQuickBtn" Command="{Binding OpenAiCopilotCommand}" Content="Open Copilot Tab" Padding="8,3" FontSize="10"/>
+            </Grid>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+              <ItemsControl ItemsSource="{Binding AiActivityFeed}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:AiActivityRowVm">
+                    <Border Background="{StaticResource SurfaceRecessedBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="7,4" Margin="0,2">
+                      <Grid ColumnDefinitions="68,140,86,*" ColumnSpacing="8">
+                        <TextBlock Grid.Column="0" Text="{Binding Timestamp}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Action}" FontFamily="{StaticResource TelemetryMonoFont}" FontSize="10.5" FontWeight="Bold" Foreground="{Binding BadgeBrush}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Grid.Column="2" Text="{Binding Actor}" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Grid.Column="3" Text="{Binding Detail}" FontSize="10.5" Foreground="{StaticResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+
+      </Panel>
+    </Grid>
+  </Border>
+</UserControl>
